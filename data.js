@@ -33,5 +33,5 @@ const PENGUMUMAN = [
 const FOTO = [
   { file: "foto/gedung.jpg",  ket: "Gedung sekolah" },
   { file: "foto/upacara.jpg", ket: "Upacara bendera hari Senin" },
-  { file: "foto/belajar.jpg", ket: "Belajar bersama di kelas" }
+  { file: "foto/perpustakaan.jpg", ket: "Belajar bersama di Perpustakaan" }
 ];
