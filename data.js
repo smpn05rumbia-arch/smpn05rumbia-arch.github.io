@@ -41,7 +41,7 @@ const PENGUMUMAN = [
 /* Foto slide. Unggah gambar ke folder "foto" lalu tulis namanya di sini.
    Jika gambar belum ada, slide tampil sebagai latar warna dengan keterangan. */
 const FOTO = [
-  { file: "foto/gedung.jpg",  ket: "Gedung sekolah" },
-  { file: "foto/upacara.jpg", ket: "Upacara bendera hari Senin" },
+  { file: "foto/asesmen",  ket: "Pengawasan Asesmen" },
+  { file: "foto/pramuka.jpg", ket: "Kegiatan Pramuka" },
   { file: "foto/perpustakaan.jpg", ket: "Belajar bersama di Perpustakaan" }
 ];
