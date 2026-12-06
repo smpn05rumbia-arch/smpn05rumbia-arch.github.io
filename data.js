@@ -34,14 +34,14 @@ const LAYANAN = [
 
 /* Pengumuman: tambahkan blok baru di PALING ATAS. Situs menampilkan 5 terbaru. */
 const PENGUMUMAN = [
-  { tanggal: "2026-12-05", judul: "Contoh: Pembagian rapor semester 1", isi: "Ganti teks ini dengan pengumuman Anda. Tulis tanggal, tempat, dan waktu secara jelas." },
-  { tanggal: "2026-11-20", judul: "Contoh: Jadwal ujian semester", isi: "Ujian semester dimulai pada tanggal yang akan diumumkan oleh sekolah." }
+  { tanggal: "2026-12-05", judul: "Pembagian rapor semester 1", isi: "Ganti teks ini dengan pengumuman Anda. Tulis tanggal, tempat, dan waktu secara jelas." },
+  { tanggal: "2026-11-20", judul: "Jadwal ujian semester", isi: "Ujian semester dimulai pada tanggal yang akan diumumkan oleh sekolah." }
 ];
 
 /* Foto slide. Unggah gambar ke folder "foto" lalu tulis namanya di sini.
    Jika gambar belum ada, slide tampil sebagai latar warna dengan keterangan. */
 const FOTO = [
-  { file: "foto/asesmen",  ket: "Pengawasan Asesmen" },
+  { file: "foto/asesmen.jpg",  ket: "Pengawasan Asesmen" },
   { file: "foto/pramuka.jpg", ket: "Kegiatan Pramuka" },
   { file: "foto/perpustakaan.jpg", ket: "Belajar bersama di Perpustakaan" }
 ];
