@@ -8,7 +8,7 @@ const SEKOLAH = {
   lokasi: "Desa Bontomanai, Kecamatan Rumbia, Kabupaten Jeneponto",
   berdiri: "28 Oktober 2007",
   kepsek: "SUDIRMAN P, S.Pd.I., M.Pd.",
-  fotoKepsek: "kepsek.jpg",
+  fotoKepsek: "foto/kepsek.jpg",
   sambutan: `Assalamu’alaikum Warahmatullahi Wabarakatuh. Selamat datang di situs resmi UPT SMP Negeri Satap 5 Rumbia, Desa Bontomanai, Kecamatan Rumbia, Kabupaten Jeneponto.
 
 Kehadiran portal digital ini merupakan langkah nyata kami dalam menghadirkan layanan pendidikan yang lebih terbuka, tertib, dan mudah diakses oleh seluruh warga sekolah. Sejak berdiri pada tahun 2007, sekolah ini terus berbenah agar kualitas pembelajaran dan tata kelola administrasi berjalan selaras dengan perkembangan zaman.
