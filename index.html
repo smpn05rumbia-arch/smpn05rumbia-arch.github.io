@@ -110,7 +110,7 @@ button,input{font:inherit}
 .lay-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:2px}
 .lay .tag{font-size:11.5px;color:var(--langit);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .go{border:1.5px solid var(--tinta);border-radius:999px;padding:4px 12px;font-weight:600;font-size:12px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
-.lay .soon{opacity:.72;border-top-color:var(--abu);box-shadow:none}
+.lay .soon{opacity:.76;border-top-color:var(--abu);box-shadow:none}
 .lay .soon .go{border-style:dashed;border-color:var(--abu);color:var(--abu)}
 
 .more-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px;color:var(--abu)}
@@ -237,7 +237,7 @@ footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
         </div>
       </div>
       <div class="lay-tools">
-        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter kategori layanan"></div>
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter sasaran layanan"></div>
         <div class="cari-box">
           <input type="search" id="cariLayanan" placeholder="Cari layanan..." aria-label="Cari layanan">
         </div>
@@ -278,75 +278,67 @@ footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
   </div>
 </div>
 
-<script src="data.js"></script>
+<!-- Memuat data.js dengan cache-busting agar perubahan data.js selalu terbaca -->
+<script src="data.js?v=20261208"></script>
 <script>
-/* Data fallback bila data.js belum tersedia saat pengujian lokal */
-if(typeof SEKOLAH === "undefined"){
-  var SEKOLAH = {
-    nama: "UPT SMP Negeri Satap 5 Rumbia",
-    lokasi: "Kecamatan Rumbia, Kabupaten Jeneponto, Sulawesi Selatan",
-    berdiri: "2010",
-    kepsek: "Kepala UPT SMP Negeri Satap 5 Rumbia",
-    fotoKepsek: "kepsek.jpg",
-    sambutan: "Selamat datang di portal digital UPT SMP Negeri Satap 5 Rumbia. Halaman ini menghimpun layanan pembelajaran, evaluasi, dan administrasi sekolah agar mudah diakses dalam satu pintu.\n\nKami terus berupaya menghadirkan layanan pendidikan yang tertib, terbuka, dan mendukung tumbuh kembang peserta didik di lingkungan sekolah satu atap.",
-    alamat: "Kecamatan Rumbia, Kabupaten Jeneponto, Sulawesi Selatan",
-    telepon: "",
-    email: "",
-    peta: ""
-  };
-}
-if(typeof FOTO === "undefined"){
-  var FOTO = [
-    {file: "", ket: "Lingkungan UPT SMP Negeri Satap 5 Rumbia"}
-  ];
-}
-if(typeof LAYANAN === "undefined"){
-  var LAYANAN = [
-    {nama: "CBT Ujian", ket: "Portal ujian berbasis komputer untuk peserta didik dan guru.", untuk: "Siswa & Guru", kategori: "Pembelajaran", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/"},
-    {nama: "Modul Ajar & ATP", ket: "Penyusunan perangkat ajar Kurikulum Merdeka Fase D.", untuk: "Guru Mapel", kategori: "Pembelajaran", url: "#layanan"},
-    {nama: "Persuratan Sekolah", ket: "Pembuatan surat keterangan aktif dan rekomendasi mutasi.", untuk: "Tata Usaha", kategori: "Administrasi", url: "#layanan"},
-    {nama: "Arsip e-Rapor", ket: "Penampil arsip nilai e-Rapor berbasis berkas cadangan.", untuk: "Wali Kelas", kategori: "Administrasi", url: "#layanan"},
-    {nama: "Jadwal & Roster", ket: "Informasi jadwal pelajaran mingguan per rombongan belajar.", untuk: "Guru & Siswa", kategori: "Pembelajaran", url: ""},
-    {nama: "Buku Tamu & Agenda", ket: "Catatan kunjungan dan agenda kegiatan resmi sekolah.", untuk: "Staf & Tamu", kategori: "Administrasi", url: ""}
-  ];
-}
-if(typeof PENGUMUMAN === "undefined"){
-  var PENGUMUMAN = [
-    {tanggal: "2026-12-08", judul: "Pembaruan Portal Layanan Digital Sekolah", isi: "Akses layanan disusun lebih ringkas agar mudah dibuka dari gawai maupun komputer."},
-    {tanggal: "2026-12-02", judul: "Persiapan Evaluasi & Rekapitulasi Akhir Semester", isi: "Bapak/Ibu guru dan wali kelas diharapkan memeriksa kelengkapan data sebelum jadwal rekap."},
-    {tanggal: "2026-11-24", judul: "Tertib Administrasi Persuratan Peserta Didik", isi: "Permohonan surat aktif maupun keterangan pindah dikoordinasikan melalui bagian TU."}
-  ];
-}
-
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const BLN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const tgl = d => { const x = new Date(d + "T00:00:00"); return isNaN(x) ? esc(d) : `${x.getDate()} ${BLN[x.getMonth()]} ${x.getFullYear()}`; };
 
-function bagian(nama, fn){ try{ fn(); }catch(e){ console.error(nama, e); const el = document.getElementById(nama); if(el) el.innerHTML = '<p class="kosongp">Bagian ini belum bisa ditampilkan. Periksa isi data.js.</p>'; } }
+/* Membaca objek dari globalThis/window secara aman meskipun data.js memakai const */
+const getSekolah = () => (typeof SEKOLAH !== "undefined") ? SEKOLAH : (window.SEKOLAH || {});
+const getFoto = () => (typeof FOTO !== "undefined" && Array.isArray(FOTO)) ? FOTO : (Array.isArray(window.FOTO) ? window.FOTO : []);
+const getLayanan = () => (typeof LAYANAN !== "undefined" && Array.isArray(LAYANAN)) ? LAYANAN : (Array.isArray(window.LAYANAN) ? window.LAYANAN : []);
+const getPengumuman = () => (typeof PENGUMUMAN !== "undefined" && Array.isArray(PENGUMUMAN)) ? PENGUMUMAN : (Array.isArray(window.PENGUMUMAN) ? window.PENGUMUMAN : []);
+
+function bagian(nama, fn){
+  try{ fn(); }
+  catch(e){
+    console.error(nama, e);
+    const el = document.getElementById(nama);
+    if(el) el.innerHTML = `<p class="kosongp">Bagian "${esc(nama)}" belum termuat. Pastikan file data.js berada di folder yang sama dan tidak ada tanda kutip/koma yang terhapus.</p>`;
+  }
+}
 
 bagian("hero", () => {
-  document.title = SEKOLAH.nama;
-  $("#jd").textContent = SEKOLAH.nama;
-  $("#sb").textContent = SEKOLAH.lokasi;
-  $("#bn").innerHTML = `${esc(SEKOLAH.nama.replace(/^UPT\s+/, ""))}<small>Kabupaten Jeneponto</small>`;
-  $("#ft").textContent = `© ${new Date().getFullYear()} ${SEKOLAH.nama}`;
+  const sk = getSekolah();
+  const namaSekolah = sk.nama || "UPT SMP Negeri Satap 5 Rumbia";
+  const lokasiSekolah = sk.lokasi || "Desa Bontomanai, Kecamatan Rumbia, Kabupaten Jeneponto";
+  document.title = namaSekolah;
+  $("#jd").textContent = namaSekolah;
+  $("#sb").textContent = lokasiSekolah;
+  $("#bn").innerHTML = `${esc(namaSekolah.replace(/^UPT\s+/, ""))}<small>Kabupaten Jeneponto</small>`;
+  $("#ft").textContent = `© ${new Date().getFullYear()} ${namaSekolah}`;
 });
 
 bagian("slides", () => {
-  const list = (typeof FOTO !== "undefined" && FOTO.length) ? FOTO : [{file:"", ket:SEKOLAH.nama}];
+  const sk = getSekolah();
+  const rawFoto = getFoto();
+  const list = rawFoto.length ? rawFoto : [{file:"", ket: sk.nama || "UPT SMP Negeri Satap 5 Rumbia"}];
   const box = $("#slides"), dots = $("#dots"); let i = 0, t;
   list.forEach((f, n) => {
     const d = document.createElement("div"); d.className = "slide kosong"; box.appendChild(d);
-    if(f.file){ const im = new Image(); im.onload = () => { d.style.backgroundImage = `url("${f.file}")`; d.classList.remove("kosong"); }; im.src = f.file; }
+    if(f.file){
+      const im = new Image();
+      im.onload = () => { d.style.backgroundImage = `url("${esc(f.file)}")`; d.classList.remove("kosong"); };
+      im.src = f.file;
+    }
     const p = document.createElement("i"); p.onclick = () => { go(n); mulai(); }; dots.appendChild(p);
   });
   const S = () => box.children, P = () => dots.children;
-  function go(n){ i = (n + list.length) % list.length;
-    [...S()].forEach((e, k) => e.classList.toggle("on", k === i)); [...P()].forEach((e, k) => e.classList.toggle("on", k === i));
-    $("#ket").textContent = list[i].ket || ""; }
-  function mulai(){ clearInterval(t); if(list.length > 1 && !matchMedia("(prefers-reduced-motion:reduce)").matches) t = setInterval(() => go(i + 1), 6000); }
-  $("#prv").onclick = () => { go(i - 1); mulai(); }; $("#nxt").onclick = () => { go(i + 1); mulai(); };
+  function go(n){
+    i = (n + list.length) % list.length;
+    [...S()].forEach((e, k) => e.classList.toggle("on", k === i));
+    [...P()].forEach((e, k) => e.classList.toggle("on", k === i));
+    $("#ket").textContent = list[i].ket || "";
+  }
+  function mulai(){
+    clearInterval(t);
+    if(list.length > 1 && !matchMedia("(prefers-reduced-motion:reduce)").matches) t = setInterval(() => go(i + 1), 6000);
+  }
+  $("#prv").onclick = () => { go(i - 1); mulai(); };
+  $("#nxt").onclick = () => { go(i + 1); mulai(); };
   if(list.length < 2){ $("#prv").style.display = $("#nxt").style.display = "none"; }
   let x0; const h = $(".hero");
   h.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
@@ -359,19 +351,37 @@ bagian("lay", () => {
   let katAktif = "Semua";
   let kataKunci = "";
 
-  const daftar = Array.isArray(LAYANAN) ? LAYANAN : [];
-  const kategoriUnik = ["Semua", ...new Set(daftar.map(x => (x.kategori || "").trim()).filter(Boolean))];
+  const daftar = getLayanan();
+  if(!daftar.length){
+    $("#lay").innerHTML = '<p class="kosongp" style="grid-column:1/-1">Belum ada data layanan pada data.js.</p>';
+    $("#moreRow").innerHTML = "";
+    return;
+  }
+
+  /* Kelompokkan berdasarkan properti "kategori" jika ada, atau normalisasi "untuk" */
+  const normalSasaran = l => {
+    if(l.kategori && String(l.kategori).trim()) return String(l.kategori).trim();
+    const u = String(l.untuk || "").toLowerCase();
+    if(u.includes("siswa")) return "Siswa & Guru";
+    if(u.includes("guru")) return "Guru";
+    if(u.includes("administrasi") || u.includes("tu")) return "Administrasi";
+    return l.untuk ? String(l.untuk).trim() : "Umum";
+  };
+
+  const kategoriUnik = ["Semua", ...new Set(daftar.map(normalSasaran).filter(Boolean))];
 
   const renderKartu = l => {
-    const labelKat = l.kategori ? esc(l.kategori) : (l.untuk ? esc(l.untuk) : "Layanan");
-    const isi = `<span><b>${esc(l.nama)}</b><span class="k">${esc(l.ket)}</span></span><div class="lay-foot"><span class="tag">${labelKat}</span><span class="go">${l.url ? "Buka" : "Segera hadir"}</span></div>`;
-    return l.url
+    const labelSasaran = l.untuk ? esc(l.untuk) : esc(normalSasaran(l));
+    const punyaUrl = Boolean(l.url && String(l.url).trim());
+    const labelTombol = punyaUrl ? "Buka" : "tunggumi, sabarki";
+    const isi = `<span><b>${esc(l.nama)}</b><span class="k">${esc(l.ket)}</span></span><div class="lay-foot"><span class="tag">${labelSasaran}</span><span class="go">${esc(labelTombol)}</span></div>`;
+    return punyaUrl
       ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${isi}</a>`
       : `<div class="baris soon">${isi}</div>`;
   };
 
   const saring = () => daftar.filter(l => {
-    const cocokKat = katAktif === "Semua" || (l.kategori || "").trim() === katAktif;
+    const cocokKat = katAktif === "Semua" || normalSasaran(l) === katAktif;
     const teks = `${l.nama || ""} ${l.ket || ""} ${l.untuk || ""} ${l.kategori || ""}`.toLowerCase();
     const cocokCari = !kataKunci || teks.includes(kataKunci.toLowerCase());
     return cocokKat && cocokCari;
@@ -420,33 +430,37 @@ bagian("lay", () => {
 });
 
 bagian("png", () => {
-  const l = [...PENGUMUMAN].sort((a, b) => b.tanggal.localeCompare(a.tanggal)).slice(0, 3);
-  $("#png").innerHTML = l.length ? l.map(p => `<article><time datetime="${esc(p.tanggal)}">${tgl(p.tanggal)}</time><div><h3>${esc(p.judul)}</h3><p>${esc(p.isi)}</p></div></article>`).join("")
+  const daftarPng = getPengumuman();
+  const l = [...daftarPng].sort((a, b) => String(b.tanggal || "").localeCompare(String(a.tanggal || ""))).slice(0, 5);
+  $("#png").innerHTML = l.length
+    ? l.map(p => `<article><time datetime="${esc(p.tanggal)}">${tgl(p.tanggal)}</time><div><h3>${esc(p.judul)}</h3><p>${esc(p.isi)}</p></div></article>`).join("")
     : '<p class="kosongp">Belum ada pengumuman.</p>';
 });
 
 bagian("profil", () => {
-  const foto = SEKOLAH.fotoKepsek || "kepsek.jpg";
-  const namaKepsek = SEKOLAH.kepsek || "Kepala Sekolah";
-  const paragraf = String(SEKOLAH.sambutan || "").split(/\n\s*\n/).filter(Boolean).slice(0, 2).map(t => `<p>${esc(t)}</p>`).join("");
+  const sk = getSekolah();
+  const foto = sk.fotoKepsek || "foto/kepsek.jpg";
+  const namaKepsek = sk.kepsek || "Kepala Sekolah";
+  const paragraf = String(sk.sambutan || "").split(/\n\s*\n/).filter(Boolean).slice(0, 3).map(t => `<p>${esc(t)}</p>`).join("");
   $("#smb").innerHTML = `
     <div class="kepsek-box">
       <div class="kepsek-foto"><img src="${esc(foto)}" alt="Foto ${esc(namaKepsek)}" onerror="this.replaceWith(document.createTextNode('Foto Kepsek'))"></div>
       <div class="kepsek-meta">
         <strong>${esc(namaKepsek)}</strong>
-        <span>Kepala ${esc(SEKOLAH.nama || "Sekolah")}</span>
+        <span>Kepala ${esc(sk.nama || "UPT SMP Negeri Satap 5 Rumbia")}</span>
       </div>
     </div>
     ${paragraf}
   `;
-  $("#fkt").innerHTML = [["Berdiri", SEKOLAH.berdiri], ["Lokasi", SEKOLAH.lokasi], ["Jenis", "Sekolah satu atap (Satap)"]]
+  $("#fkt").innerHTML = [["Berdiri", sk.berdiri], ["Lokasi", sk.lokasi], ["Jenis", "Sekolah satu atap (Satap)"]]
     .filter(x => x[1]).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
 });
 
 bagian("kontak", () => {
-  const r = [SEKOLAH.alamat, SEKOLAH.telepon && "Telepon: " + SEKOLAH.telepon, SEKOLAH.email && `Email: ${SEKOLAH.email}`].filter(Boolean);
+  const sk = getSekolah();
+  const r = [sk.alamat, sk.telepon && "Telepon: " + sk.telepon, sk.email && `Email: ${sk.email}`].filter(Boolean);
   $("#adr").innerHTML = r.map(esc).join("<br>");
-  SEKOLAH.peta ? $("#pt").href = SEKOLAH.peta : $("#pt").style.display = "none";
+  sk.peta ? $("#pt").href = sk.peta : $("#pt").style.display = "none";
 });
 
 /* Penanda slide, menu aktif, dan bilah atas */
