@@ -23,7 +23,7 @@ Kami juga menaruh harapan besar kepada seluruh orang tua dan wali murid agar sen
   peta: "https://www.google.com/maps/search/?api=1&query=UPT+SMP+Negeri+Satap+5+Rumbia"
 };
 
-/* Layanan digital. Isi "url" dengan alamat aplikasi; jika kosong, tampil "tunggumi, sa'barakki'". */
+/* Layanan digital. Isi "url" dengan alamat aplikasi; jika kosong, tampil "tunggumi, sabarki". */
 const LAYANAN = [
   { nama: "SILIMA", ket: "Sistem Informasi dan Administrasi: persuratan, presensi guru dan siswa, serta transkrip nilai.", url: "https://smpn05rumbia-arch.github.io/silima/", untuk: "Guru dan tenaga kependidikan" },
   { nama: "MAEKI'", ket: "Manajemen Asesmen dan Kepanitiaan Terintegrasi.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
