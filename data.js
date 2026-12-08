@@ -17,13 +17,13 @@ Kepada seluruh peserta didik, kami berharap kalian tidak pernah padam semangatny
 
 Kami juga menaruh harapan besar kepada seluruh orang tua dan wali murid agar senantiasa mendampingi, mendoakan, serta menjalin komunikasi yang erat bersama pihak sekolah. Dengan sinergi yang kuat antara sekolah, siswa, guru, dan orang tua, kita dapat mewujudkan pendidikan yang bermutu dan melahirkan generasi penerus yang berilmu, berakhlak mulia, serta berdaya saing.`,
   // Kosongkan ("") jika belum ada; bagian yang kosong tidak ditampilkan.
-  telepon: "",
-  email: "",
+  telepon: "085242012103",
+  email: "smpn.05.rumbia@gmail.com",
   alamat: "Desa Bontomanai, Kecamatan Rumbia, Kabupaten Jeneponto, Sulawesi Selatan",
   peta: "https://www.google.com/maps/search/?api=1&query=UPT+SMP+Negeri+Satap+5+Rumbia"
 };
 
-/* Layanan digital. Isi "url" dengan alamat aplikasi; jika kosong, tampil "Segera hadir". */
+/* Layanan digital. Isi "url" dengan alamat aplikasi; jika kosong, tampil "tunggumi, sa'barakki'". */
 const LAYANAN = [
   { nama: "SILIMA", ket: "Sistem Informasi dan Administrasi: persuratan, presensi guru dan siswa, serta transkrip nilai.", url: "https://smpn05rumbia-arch.github.io/silima/", untuk: "Guru dan tenaga kependidikan" },
   { nama: "MAEKI'", ket: "Manajemen Asesmen dan Kepanitiaan Terintegrasi.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
