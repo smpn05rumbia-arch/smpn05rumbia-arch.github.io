@@ -41,7 +41,9 @@ const PENGUMUMAN = [
 /* Foto slide. Unggah gambar ke folder "foto" lalu tulis namanya di sini.
    Jika gambar belum ada, slide tampil sebagai latar warna dengan keterangan. */
 const FOTO = [
-  { file: "foto/asesmen.jpg",  ket: "Pengawasan Asesmen" },
-  { file: "foto/pramuka.jpg", ket: "Kegiatan Pramuka" },
-  { file: "foto/perpustakaan.jpg", ket: "Belajar bersama di Perpustakaan" }
+   { file: "foto/gerbang.jpg",  ket: "UPT SMP Negeri Satap 5 Rumbia" },
+   { file: "foto/lapangan.jpg",  ket: "Lapangan Olahraga" },
+   { file: "foto/asesmen.jpg",  ket: "Pengawasan Asesmen" },
+   { file: "foto/pramuka.jpg", ket: "Kegiatan Pramuka" },
+   { file: "foto/perpustakaan.jpg", ket: "Belajar bersama di Perpustakaan" }
 ];
