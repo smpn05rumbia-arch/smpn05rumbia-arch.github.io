@@ -458,7 +458,7 @@ bagian("profil", () => {
 
 bagian("kontak", () => {
   const sk = getSekolah();
-  const r = [sk.alamat, sk.telepon && "Telepon: " + sk.telepon, sk.email && `Email: ${sk.email}`].filter(Boolean);
+  const r = [sk.alamat, sk.WA && "WA: " + sk.WA, sk.email && `Email: ${sk.email}`].filter(Boolean);
   $("#adr").innerHTML = r.map(esc).join("<br>");
   sk.peta ? $("#pt").href = sk.peta : $("#pt").style.display = "none";
 });
