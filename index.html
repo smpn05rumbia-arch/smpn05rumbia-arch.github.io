@@ -452,9 +452,7 @@ bagian("profil", () => {
   const sk = getSekolah();
   const foto = sk.fotoKepsek || "foto/kepsek.jpg";
   const namaKepsek = sk.kepsek || "Kepala Sekolah";
-  const paragraf = String(sk.sambutan || "").split(/
-\s*
-/).filter(Boolean).slice(0, 3).map(t => `<p>${esc(t)}</p>`).join("");
+  const paragraf = String(sk.sambutan || "").split(/\n\s*\n/).filter(Boolean).slice(0, 3).map(t => `<p>${esc(t)}</p>`).join("");
   $("#smb").innerHTML = `
     <div class="kepsek-box">
       <div class="kepsek-foto"><img src="${esc(foto)}" alt="Foto ${esc(namaKepsek)}" onerror="this.replaceWith(document.createTextNode('Foto Kepsek'))"></div>
