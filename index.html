@@ -158,10 +158,17 @@ button,input{font:inherit}
 /* Slide 5: Kontak + Penutup */
 .last{padding:0;flex-direction:column;align-items:stretch;background:var(--garam)}
 .isi{flex:1;display:flex;align-items:center;padding:88px 0 36px}
-.kon{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border-top:2px solid var(--tinta);padding-top:20px}
+.kon{display:grid;grid-template-columns:1fr auto;gap:22px 28px;align-items:start;border-top:2px solid var(--tinta);padding-top:22px}
 .kon address{font-style:normal;line-height:1.65}
-.kon .btn{background:var(--laut);color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-weight:600;transition:background .2s}
-.kon .btn:hover{background:var(--langit)}
+.kon-aksi{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;max-width:440px}
+.kon .btn{display:inline-flex;align-items:center;gap:9px;background:var(--laut);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:var(--bayang);transition:transform .2s,background .2s,border-color .2s}
+.kon .btn:hover{background:var(--langit);transform:translateY(-2px)}
+.kon .btn svg{width:18px;height:18px;flex:none}
+.kon .btn-sos{background:var(--putih);color:var(--tinta);border:1.5px solid var(--garis)}
+.kon .btn-sos:hover{background:var(--putih);border-color:var(--jagung);color:var(--laut)}
+@media(prefers-color-scheme:dark){
+  .kon .btn-sos:hover{color:var(--jagung)}
+}
 footer{background:var(--laut2);color:#a9c2c8;padding:18px 0;font-size:13.5px}
 footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}
 .kosongp{color:var(--abu);padding:16px 0}
@@ -201,8 +208,9 @@ footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
   .prof{grid-template-columns:1fr;gap:18px}
   .fakta{padding:16px 18px}.fakta dl{gap:10px}.fakta dd{font-size:15px}
   .isi{padding:62px 0 22px}
-  .kon{grid-template-columns:1fr;gap:14px;padding-top:16px}
-  .kon .btn{text-align:center;padding:10px 18px}
+  .kon{grid-template-columns:1fr;gap:16px;padding-top:16px}
+  .kon-aksi{justify-content:flex-start;max-width:none}
+  .kon .btn{padding:9px 15px;font-size:13.5px}
   footer{padding:15px 0;font-size:12.5px}footer .wrap{gap:4px}
   .sn{right:5px;gap:9px}.sn a{width:7px;height:7px;border-width:1.5px}.sn a.on{height:18px}
 }
@@ -262,7 +270,10 @@ footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
 <section class="sl last" id="kontak" data-nama="Kontak">
   <div class="isi"><div class="wrap" style="width:min(1080px,100% - 40px)">
     <h2>Kontak</h2><p class="lead">Hubungi atau kunjungi sekolah.</p>
-    <div class="kon"><address id="adr"></address><a class="btn" id="pt" target="_blank" rel="noopener">Lihat di peta</a></div>
+    <div class="kon">
+      <address id="adr"></address>
+      <div class="kon-aksi" id="konAksi"></div>
+    </div>
   </div></div>
   <footer><div class="wrap"><span id="ft"></span><span>Dikelola oleh tim TU dan guru sekolah · Bebas biaya &amp; non-komersial · appank159</span></div></footer>
 </section>
@@ -279,7 +290,7 @@ footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
 </div>
 
 <!-- Memuat data.js dengan cache-busting agar perubahan data.js selalu terbaca -->
-<script src="data.js?v=20261208"></script>
+<script src="data.js?v=20261210"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -441,7 +452,9 @@ bagian("profil", () => {
   const sk = getSekolah();
   const foto = sk.fotoKepsek || "foto/kepsek.jpg";
   const namaKepsek = sk.kepsek || "Kepala Sekolah";
-  const paragraf = String(sk.sambutan || "").split(/\n\s*\n/).filter(Boolean).slice(0, 3).map(t => `<p>${esc(t)}</p>`).join("");
+  const paragraf = String(sk.sambutan || "").split(/
+\s*
+/).filter(Boolean).slice(0, 3).map(t => `<p>${esc(t)}</p>`).join("");
   $("#smb").innerHTML = `
     <div class="kepsek-box">
       <div class="kepsek-foto"><img src="${esc(foto)}" alt="Foto ${esc(namaKepsek)}" onerror="this.replaceWith(document.createTextNode('Foto Kepsek'))"></div>
@@ -460,7 +473,26 @@ bagian("kontak", () => {
   const sk = getSekolah();
   const r = [sk.alamat, sk.WA && "WA: " + sk.WA, sk.email && `Email: ${sk.email}`].filter(Boolean);
   $("#adr").innerHTML = r.map(esc).join("<br>");
-  sk.peta ? $("#pt").href = sk.peta : $("#pt").style.display = "none";
+
+  const icoIG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`;
+  const icoTT = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>`;
+  const icoPin = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
+
+  const tombol = [];
+  if(sk.instagram && String(sk.instagram).trim()){
+    const igRaw = String(sk.instagram).trim();
+    const igUrl = /^https?:\/\//i.test(igRaw) ? igRaw : `https://www.instagram.com/${igRaw.replace(/^@/, "")}`;
+    tombol.push(`<a class="btn btn-sos" href="${esc(igUrl)}" target="_blank" rel="noopener" aria-label="Instagram sekolah">${icoIG}<span>Instagram</span></a>`);
+  }
+  if(sk.tiktok && String(sk.tiktok).trim()){
+    const ttRaw = String(sk.tiktok).trim();
+    const ttUrl = /^https?:\/\//i.test(ttRaw) ? ttRaw : `https://www.tiktok.com/@${ttRaw.replace(/^@/, "")}`;
+    tombol.push(`<a class="btn btn-sos" href="${esc(ttUrl)}" target="_blank" rel="noopener" aria-label="TikTok sekolah">${icoTT}<span>TikTok</span></a>`);
+  }
+  if(sk.peta && String(sk.peta).trim()){
+    tombol.push(`<a class="btn" href="${esc(sk.peta)}" target="_blank" rel="noopener">${icoPin}<span>Lihat di peta</span></a>`);
+  }
+  $("#konAksi").innerHTML = tombol.join("");
 });
 
 /* Penanda slide, menu aktif, dan bilah atas */
