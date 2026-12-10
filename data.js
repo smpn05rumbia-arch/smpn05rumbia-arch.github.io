@@ -17,7 +17,7 @@ Kepada seluruh peserta didik, kami berharap kalian tidak pernah padam semangatny
 
 Kami juga menaruh harapan besar kepada seluruh orang tua dan wali murid agar senantiasa mendampingi, mendoakan, serta menjalin komunikasi yang erat bersama pihak sekolah. Dengan sinergi yang kuat antara sekolah, siswa, guru, dan orang tua, kita dapat mewujudkan pendidikan yang bermutu dan melahirkan generasi penerus yang berilmu, berakhlak mulia, serta berdaya saing.`,
   // Kosongkan ("") jika belum ada; bagian yang kosong tidak ditampilkan.
-  telepon/wa: "085242012103",
+  WA: "085242012103",
   email: "smpn.05.rumbia@gmail.com",
   alamat: "Desa Bontomanai, Kecamatan Rumbia, Kabupaten Jeneponto, Sulawesi Selatan",
   peta: "https://www.google.com/maps/search/?api=1&query=UPT+SMP+Negeri+Satap+5+Rumbia"
