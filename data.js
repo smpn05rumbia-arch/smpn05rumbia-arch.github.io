@@ -29,9 +29,9 @@ Kami juga menaruh harapan besar kepada seluruh orang tua dan wali murid agar sen
 const LAYANAN = [
   { nama: "SILIMA", ket: "Sistem Informasi dan Administrasi: persuratan, presensi guru dan siswa, serta transkrip nilai.", url: "https://smpn05rumbia-arch.github.io/silima/", untuk: "Guru dan tenaga kependidikan" },
   { nama: "MATABE'", ket: "Manajemen Asesmen Terintegrasi Berbasis Elektronik.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
-  { nama: "Roster Pelajaran", ket: "Jadwal pelajaran kelas dan guru.", url: "https://smpn05rumbia-arch.github.io/aplikasi-roster/", untuk: "Siswa dan guru" },
+  { nama: "LONTARA", ket: "Layanan Online Data dan Rapor Siswa.", url: "https://smpn05rumbia-arch.github.io/eraport/", untuk: "guru" },
   { nama: "Modul Ajar", ket: "Modul Ajar Mata Pelajaran.", url: "https://smpn05rumbia-arch.github.io/modul_ajar/", untuk: "guru" },
-  { nama: "AlteRaport", ket: "ALternatif Eraport Online.", url: "https://smp5rumbiajpt.raportku.com/", untuk: "guru" },
+  { nama: "eRaport", ket: "ALternatif Eraport Online.", url: "https://smp5rumbiajpt.raportku.com/", untuk: "guru" },
   { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "", untuk: "siswa" }
 ];
 
