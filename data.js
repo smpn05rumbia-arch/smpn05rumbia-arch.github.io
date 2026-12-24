@@ -61,8 +61,9 @@ const TUJUAN = [
 /* Layanan digital. Isi "url" dengan alamat aplikasi; jika kosong, tampil "tunggumi, sabarki". */
 const LAYANAN = [
   { nama: "SILIMA", ket: "Sistem Informasi dan Administrasi: persuratan, presensi guru dan siswa, serta transkrip nilai.", url: "https://smpn05rumbia-arch.github.io/silima/", untuk: "Guru dan tenaga kependidikan" },
-  { nama: "MAPPATABE'", ket: "Manajemen Perangkat Pembelajaran dan Asesmen Terintegrasi Berbasis Elektronik.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
+  { nama: "MAPPATABE'", ket: "Manajemen Perangkat Pembelajaran dan Asesmen Berbasis Elektronik.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
   { nama: "LONTARA", ket: "Layanan Online Data dan Rapor Siswa.", url: "https://smpn05rumbia-arch.github.io/eraport/", untuk: "guru" },
+  { nama: "Modul Ajar", ket: "Modul Ajar Mata Pelajaran.", url: "https://smpn05rumbia-arch.github.io/modul_ajar/", untuk: "guru" },
   { nama: "eRaport", ket: "Alternatif Eraport Online.", url: "https://smp5rumbiajpt.raportku.com/", untuk: "guru" },
   { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "", untuk: "siswa" }
 ];
@@ -70,7 +71,7 @@ const LAYANAN = [
 /* Unduhan. Isi "url" dengan link Google Drive; jika kosong, tampil "Segera hadir".
    Untuk menambah berkas, salin satu baris { ... } lalu ubah isinya. */
 const UNDUHAN = [
-  { nama: "Aplikasi MATABE'", ket: "Aplikasi ujian online untuk HP Android.", url: "https://drive.google.com/file/d/1iIxmfJWDDvB05de7ctGDhQraouwGKnjj/view?usp=sharing", untuk: "Siswa" }
+  { nama: "Aplikasi MAPPATABE'", ket: "Aplikasi ujian online untuk HP Android.", url: "https://drive.google.com/file/d/1iIxmfJWDDvB05de7ctGDhQraouwGKnjj/view?usp=sharing", untuk: "Siswa" }
 ];
 
 /* Langkah pemasangan di samping daftar unduhan. */
@@ -78,13 +79,13 @@ const CARA_PASANG = [
   "Tekan Unduh, lalu tunggu sampai selesai.",
   "Buka file yang terunduh. Jika diminta, izinkan pemasangan dari sumber ini.",
   "Tekan Instal. Jika Play Protect memberi peringatan, buka detailnya lalu pilih tetap instal.",
-  "Buka aplikasinya dan pastikan halaman MATABE' tampil sebelum hari ujian."
+  "Buka aplikasinya dan pastikan halaman MAPPATABE' tampil sebelum hari ujian."
 ];
 
 /* Pengumuman: tambahkan blok baru di PALING ATAS. Situs menampilkan 5 terbaru. */
 const PENGUMUMAN = [
-  { tanggal: "2026-12-24", judul: "Pembelajaran semester 2", isi: "Pembelajaran Semester 2 ( Genap ) akan dimulai tanggal 4 Januari 2027" },
-  
+  { tanggal: "2026-12-05", judul: "Pembagian rapor semester 1", isi: "Ganti teks ini dengan pengumuman Anda. Tulis tanggal, tempat, dan waktu secara jelas." },
+  { tanggal: "2026-11-20", judul: "Jadwal ujian semester", isi: "Ujian semester dimulai pada tanggal yang akan diumumkan oleh sekolah." }
 ];
 
 /* BANK FOTO
