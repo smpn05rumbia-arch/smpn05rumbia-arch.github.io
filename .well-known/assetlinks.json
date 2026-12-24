@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.cbt5rumbiabetav1",
+      "sha256_cert_fingerprints": [
+        "6E:9A:87:57:7F:2E:C3:97:3C:C0:DC:19:26:ED:E2:BA:A2:09:BB:39:4F:D7:92:1A:33:F4:55:8F:16:78:E9:1D"
+      ]
+    }
+  }
+]
