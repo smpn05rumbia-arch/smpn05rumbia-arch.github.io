@@ -139,6 +139,11 @@ button,input{font:inherit}
 .modal-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--garis);background:var(--putih);color:var(--tinta);cursor:pointer;font-weight:700}
 .modal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
+/* Slide 3: Unduhan */
+.cara{margin:0;padding:16px 20px 16px 42px;background:var(--putih);border:1px solid var(--garis);border-left:4px solid var(--jagung);border-radius:4px 14px 14px 14px;box-shadow:var(--bayang);font-size:15px}
+.cara li{padding:5px 0 5px 4px}
+.cara li::marker{font-weight:700;color:var(--langit)}
+
 /* Slide 4: Profil ringkas & berwibawa */
 #profil{background:var(--laut);color:#fff}
 #profil .lead{color:#b9d0d6}
@@ -186,7 +191,7 @@ footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
   .wrap{width:min(1080px,100% - 32px)}
   .top .wrap{padding:9px 0;gap:10px}
   .brand{font-size:14px;gap:9px}.brand .lg{width:34px;height:34px}.brand small{display:none}
-  .top nav a:not(:last-child){display:none}.top nav a{padding:6px 10px;font-size:13.5px}
+  .top nav a:not(:last-child):not([href="#unduhan"]){display:none}.top nav a{padding:6px 10px;font-size:13.5px}
   .sl{padding:62px 0 22px}
   .sl h2{font-size:22px;margin-bottom:4px}
   .sl .lead{font-size:13.5px;margin-bottom:12px}
@@ -220,7 +225,7 @@ footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
 <body>
 <header class="top" id="top"><div class="wrap">
   <a class="brand" href="#beranda"><span class="lg"><img src="logo.png" alt="" onerror="this.replaceWith('S')"></span><span class="lg lg2"><img src="logo2.png" alt="" onerror="this.parentNode.remove()"></span><span id="bn">SMP Negeri Satap 5 Rumbia<small>Kabupaten Jeneponto</small></span></a>
-  <nav aria-label="Menu utama" id="menu"><a href="#layanan">Layanan</a><a href="#pengumuman">Pengumuman</a><a href="#profil">Profil</a><a href="#kontak">Kontak</a></nav>
+  <nav aria-label="Menu utama" id="menu"><a href="#layanan">Layanan</a><a href="#pengumuman">Pengumuman</a><a href="#unduhan">Unduhan</a><a href="#profil">Profil</a><a href="#kontak">Kontak</a></nav>
 </div></header>
 
 <nav class="sn" id="sn" aria-label="Posisi halaman"></nav>
@@ -261,6 +266,21 @@ footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
   </div>
 </div></section>
 
+<section class="sl" id="unduhan" data-nama="Unduhan"><div class="wrap">
+  <div class="combo">
+    <div>
+      <h2>Unduhan</h2>
+      <p class="lead">Aplikasi dan berkas dari sekolah.</p>
+      <div class="lay" id="und"></div>
+    </div>
+    <div id="caraBox">
+      <h2>Cara memasang</h2>
+      <p class="lead">Untuk aplikasi di HP Android.</p>
+      <ol class="cara" id="cara"></ol>
+    </div>
+  </div>
+</div></section>
+
 <section class="sl" id="profil" data-nama="Profil"><div class="wrap">
   <h2 style="margin-bottom:20px">Profil sekolah</h2>
   <div class="prof"><div id="smb"></div>
@@ -290,7 +310,7 @@ footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
 </div>
 
 <!-- Memuat data.js dengan cache-busting agar perubahan data.js selalu terbaca -->
-<script src="data.js?v=20261210"></script>
+<script src="data.js?v=20261224"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -302,6 +322,8 @@ const getSekolah = () => (typeof SEKOLAH !== "undefined") ? SEKOLAH : (window.SE
 const getFoto = () => (typeof FOTO !== "undefined" && Array.isArray(FOTO)) ? FOTO : (Array.isArray(window.FOTO) ? window.FOTO : []);
 const getLayanan = () => (typeof LAYANAN !== "undefined" && Array.isArray(LAYANAN)) ? LAYANAN : (Array.isArray(window.LAYANAN) ? window.LAYANAN : []);
 const getPengumuman = () => (typeof PENGUMUMAN !== "undefined" && Array.isArray(PENGUMUMAN)) ? PENGUMUMAN : (Array.isArray(window.PENGUMUMAN) ? window.PENGUMUMAN : []);
+const getUnduhan = () => (typeof UNDUHAN !== "undefined" && Array.isArray(UNDUHAN)) ? UNDUHAN : [];
+const getCara = () => (typeof CARA_PASANG !== "undefined" && Array.isArray(CARA_PASANG)) ? CARA_PASANG : [];
 
 function bagian(nama, fn){
   try{ fn(); }
@@ -446,6 +468,17 @@ bagian("png", () => {
   $("#png").innerHTML = l.length
     ? l.map(p => `<article><time datetime="${esc(p.tanggal)}">${tgl(p.tanggal)}</time><div><h3>${esc(p.judul)}</h3><p>${esc(p.isi)}</p></div></article>`).join("")
     : '<p class="kosongp">Belum ada pengumuman.</p>';
+});
+
+bagian("und", () => {
+  const l = getUnduhan(), c = getCara();
+  $("#und").innerHTML = l.length ? l.map(u => {
+    const url = String(u.url || "").trim(), ada = /^https?:\/\//i.test(url);
+    const isi = `<span><b>${esc(u.nama)}</b><span class="k">${esc(u.ket)}</span></span><div class="lay-foot"><span class="tag">${esc(u.untuk)}</span><span class="go">${ada ? "Unduh" : "Segera hadir"}</span></div>`;
+    return ada ? `<a href="${esc(url)}" target="_blank" rel="noopener">${isi}</a>` : `<div class="baris soon">${isi}</div>`;
+  }).join("") : '<p class="kosongp" style="grid-column:1/-1">Belum ada unduhan.</p>';
+  $("#cara").innerHTML = c.map(x => `<li>${esc(x)}</li>`).join("");
+  if(!c.length) $("#caraBox").style.display = "none";
 });
 
 bagian("profil", () => {

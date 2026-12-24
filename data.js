@@ -35,6 +35,20 @@ const LAYANAN = [
   { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "", untuk: "siswa" }
 ];
 
+/* Unduhan. Isi "url" dengan link Google Drive; jika kosong, tampil "Segera hadir".
+   Untuk menambah berkas, salin satu baris { ... } lalu ubah isinya. */
+const UNDUHAN = [
+  { nama: "Aplikasi MATABE'", ket: "Aplikasi ujian online untuk HP Android.", url: "https://drive.google.com/file/d/1iIxmfJWDDvB05de7ctGDhQraouwGKnjj/view?usp=sharing", untuk: "Siswa" }
+];
+
+/* Langkah pemasangan di samping daftar unduhan. */
+const CARA_PASANG = [
+  "Tekan Unduh, lalu tunggu sampai selesai.",
+  "Buka file yang terunduh. Jika diminta, izinkan pemasangan dari sumber ini.",
+  "Tekan Instal. Jika Play Protect memberi peringatan, buka detailnya lalu pilih tetap instal.",
+  "Buka aplikasinya dan pastikan halaman MATABE' tampil sebelum hari ujian."
+];
+
 /* Pengumuman: tambahkan blok baru di PALING ATAS. Situs menampilkan 5 terbaru. */
 const PENGUMUMAN = [
   { tanggal: "2026-12-05", judul: "Pembagian rapor semester 1", isi: "Ganti teks ini dengan pengumuman Anda. Tulis tanggal, tempat, dan waktu secara jelas." },
