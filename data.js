@@ -25,13 +25,46 @@ Kami juga menaruh harapan besar kepada seluruh orang tua dan wali murid agar sen
   peta: "https://www.google.com/maps/search/?api=1&query=UPT+SMP+Negeri+Satap+5+Rumbia"
 };
 
+/* VISI, MISI, dan TUJUAN sekolah.
+   Tulis di antara tanda kutip, satu baris untuk satu butir, akhiri dengan koma.
+   Selama masih kosong, bagian ini tidak tampil di laman. */
+const VISI = "Menjadi sekolah yang nyaman, berprestasi, dan berkarakter, serta berperan aktif dalam pelestarian lingkungan dan budaya lokal Rumbia.";
+
+const PENJELASAN_VISI = [
+  "“Nyaman” mencerminkan lingkungan yang aman dan sejuk untuk belajar.",
+  "“Berprestasi” mengacu pada pencapaian akademik dan non-akademik.",
+  "“Berkarakter” menekankan pada nilai moral. Budaya dan lingkungan lokal menjadi identitas sekolah."
+];
+
+const MOTO = "Bersama berkarya, menginspirasi, dan memajukan pendidikan";
+
+const MISI = [
+  "Mewujudkan suasana sekolah yang sejuk, tertib, dan ramah anak melalui penerapan tata tertib yang konsisten dan kegiatan pembiasaan positif.",
+  "Meningkatkan prestasi belajar peserta didik melalui pelaksanaan pembelajaran yang aktif, inovatif, dan berbasis teknologi.",
+  "Menanamkan pendidikan karakter melalui kegiatan keagamaan, upacara, pramuka, dan pembinaan rutin.",
+  "Mengembangkan potensi siswa di bidang akademik dan non-akademik, seperti OSN, olahraga, seni, dan literasi.",
+  "Melibatkan siswa dalam kegiatan peduli lingkungan, seperti program Jumat Bersih, penghijauan sekolah, dan pengelolaan sampah.",
+  "Mempromosikan budaya lokal Rumbia melalui pentas seni, pelajaran muatan lokal, dan kunjungan edukatif.",
+  "Menjalin kerja sama dengan orang tua dan masyarakat untuk mendukung pendidikan yang efektif dan berkelanjutan."
+];
+
+const TUJUAN = [
+  "Meningkatkan jumlah siswa yang lulus dengan nilai rata-rata minimal 80 pada mata pelajaran utama.",
+  "Menyediakan minimal 2 ekstrakurikuler unggulan yang aktif dan berprestasi setiap tahun.",
+  "Menumbuhkan kebiasaan hidup bersih dan peduli lingkungan kepada 100% siswa melalui program kebersihan kelas dan lingkungan.",
+  "Mengurangi angka pelanggaran tata tertib siswa sebesar 30% dalam waktu dua tahun.",
+  "Meningkatkan partisipasi siswa dalam kegiatan seni dan budaya lokal hingga minimal 75% dari jumlah peserta didik.",
+  "Menjalin kemitraan aktif dengan minimal 3 instansi/lembaga lokal setiap tahun untuk pengembangan sekolah.",
+  "Mewujudkan sekolah yang nyaman dengan minimal 80% respon positif dari guru, siswa, dan orang tua melalui survei tahunan."
+];
+
 /* Layanan digital. Isi "url" dengan alamat aplikasi; jika kosong, tampil "tunggumi, sabarki". */
 const LAYANAN = [
   { nama: "SILIMA", ket: "Sistem Informasi dan Administrasi: persuratan, presensi guru dan siswa, serta transkrip nilai.", url: "https://smpn05rumbia-arch.github.io/silima/", untuk: "Guru dan tenaga kependidikan" },
   { nama: "MATABE'", ket: "Manajemen Asesmen Terintegrasi Berbasis Elektronik.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
   { nama: "LONTARA", ket: "Layanan Online Data dan Rapor Siswa.", url: "https://smpn05rumbia-arch.github.io/eraport/", untuk: "guru" },
   { nama: "Modul Ajar", ket: "Modul Ajar Mata Pelajaran.", url: "https://smpn05rumbia-arch.github.io/modul_ajar/", untuk: "guru" },
-  { nama: "eRaport", ket: "ALternatif Eraport Online.", url: "https://smp5rumbiajpt.raportku.com/", untuk: "guru" },
+  { nama: "eRaport", ket: "Alternatif Eraport Online.", url: "https://smp5rumbiajpt.raportku.com/", untuk: "guru" },
   { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "", untuk: "siswa" }
 ];
 
@@ -55,12 +88,28 @@ const PENGUMUMAN = [
   { tanggal: "2026-11-20", judul: "Jadwal ujian semester", isi: "Ujian semester dimulai pada tanggal yang akan diumumkan oleh sekolah." }
 ];
 
-/* Foto slide. Unggah gambar ke folder "foto" lalu tulis namanya di sini.
-   Jika gambar belum ada, slide tampil sebagai latar warna dengan keterangan. */
+/* BANK FOTO
+   Cara termudah: unggah foto ke folder "foto" di GitHub. Laman menampilkannya
+   sendiri di slide dan album, TANPA mengubah file ini (tunggu beberapa menit).
+
+   - Keterangan diambil dari nama file: "Upacara hari Senin.jpg"
+   - Tanggal di depan nama membuat foto terbaru tampil lebih dulu di album:
+     "2027-01-11 Upacara hari Senin.jpg"
+   - Folder menjadi kelompok di album: foto/Pramuka/Tali temali.jpg
+   - Semua foto mengantre: yang di bawah naik satu per satu ke foto utama.
+   - Kecilkan foto dulu (lebar 1600 piksel, di bawah 500 KB) agar laman ringan. */
+const REPO_FOTO = "smpn05rumbia-arch/smpn05rumbia-arch.github.io";
+
+/* Lama setiap foto tampil, dalam detik (paling cepat 3). */
+const DETIK_SLIDE = 10;
+
+/* Foto yang diatur manual (opsional).
+   Lima foto pertama di sini tampil lebih dulu saat laman dibuka.
+   posisi : bagian foto yang diutamakan, "atas", "tengah", atau "bawah" */
 const FOTO = [
-  { file: "foto/gerbang.jpg", ket: "UPT SMP Negeri Satap 5 Rumbia" },
-  { file: "foto/lapangan.jpg", ket: "Lapangan Olahraga" },
-  { file: "foto/asesmen.jpg", ket: "Pengawasan Asesmen" },
-  { file: "foto/pramuka.jpg", ket: "Kegiatan Pramuka" },
-  { file: "foto/perpustakaan.jpg", ket: "Belajar bersama di Perpustakaan" }
+  { file: "foto/gerbang.jpg", ket: "UPT SMP Negeri Satap 5 Rumbia", posisi: "tengah" },
+  { file: "foto/lapangan.jpg", ket: "Lapangan Olahraga", posisi: "tengah" },
+  { file: "foto/asesmen.jpg", ket: "Pengawasan Asesmen", posisi: "bawah" },
+  { file: "foto/pramuka.jpg", ket: "Kegiatan Pramuka", posisi: "atas" },
+  { file: "foto/perpustakaan.jpg", ket: "Belajar bersama di Perpustakaan", posisi: "bawah" }
 ];
