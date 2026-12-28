@@ -62,7 +62,7 @@ const TUJUAN = [
 const LAYANAN = [
   { nama: "SILIMA", ket: "Sistem Informasi dan Administrasi: persuratan, presensi guru dan siswa, serta transkrip nilai.", url: "https://smpn05rumbia-arch.github.io/silima/", untuk: "Guru dan tenaga kependidikan" },
   { nama: "MAPPATABE'", ket: "Manajemen Perangkat Pembelajaran dan Asesmen Berbasis Elektronik.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
-  { nama: "LONTARA", ket: "Layanan Online Data dan Rapor Siswa.", url: "https://smpn05rumbia-arch.github.io/eraport/", untuk: "guru" },
+  { nama: "LONTARA", ket: "Layanan Online Data dan Rapor Siswa.", url: "https://smpn05rumbia-arch.github.io/newraport/", untuk: "guru" },
   { nama: "Perpustakaan", ket: "Inventaris buku, label QR, dan pengelolaan buku digital.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/", untuk: "Petugas perpustakaan" },
   { nama: "eRaport", ket: "Alternatif Eraport Online.", url: "https://smp5rumbiajpt.raportku.com/", untuk: "guru" },
   { nama: "Ebook", ket: "Buku digital per kelas dan mata pelajaran, tanpa login.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/baca/", untuk: "siswa" }
