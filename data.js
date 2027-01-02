@@ -60,18 +60,18 @@ const TUJUAN = [
 
 /* Layanan digital. Isi "url" dengan alamat aplikasi; jika kosong, tampil "tunggumi, sabarki". */
 const LAYANAN = [
-  { nama: "SILIMA", ket: "Sistem Informasi dan Administrasi: persuratan, presensi guru dan siswa, serta transkrip nilai.", url: "https://smpn05rumbia-arch.github.io/silima/", untuk: "Guru dan tenaga kependidikan" },
-  { nama: "MAPPATABE'", ket: "Manajemen Perangkat Pembelajaran dan Asesmen Berbasis Elektronik.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
-  { nama: "LONTARA", ket: "Layanan Online Data dan Rapor Siswa.", url: "https://smpn05rumbia-arch.github.io/eraport/", untuk: "guru" },
-  { nama: "Perpustakaan", ket: "Koleksi buku dan layanan perpustakaan digital.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/", untuk: "siswa" },
-  { nama: "eRaport", ket: "Alternatif Eraport Online.", url: "https://smp5rumbiajpt.raportku.com/", untuk: "guru" },
-  { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/baca/", untuk: "siswa" }
+  { nama: "SILIMA", ket: "Sistem Informasi dan Administrasi: persuratan, presensi guru dan siswa, serta transkrip nilai.", url: "https://smpn05rumbia-arch.github.io/silima/", untuk: "" },
+  { nama: "MAPPATABE'", ket: "Manajemen Perangkat Pembelajaran dan Asesmen Berbasis Elektronik.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "" },
+  { nama: "LONTARA", ket: "Layanan Online Data dan Rapor Siswa.", url: "https://smpn05rumbia-arch.github.io/eraport/", untuk: "" },
+  { nama: "Perpustakaan", ket: "Koleksi buku dan layanan perpustakaan digital.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/", untuk: "" },
+  { nama: "eRaport", ket: "Alternatif Eraport Online.", url: "https://smp5rumbiajpt.raportku.com/", untuk: "" },
+  { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/baca/", untuk: "" }
 ];
 
 /* Unduhan. Isi "url" dengan link Google Drive; jika kosong, tampil "Segera hadir".
    Untuk menambah berkas, salin satu baris { ... } lalu ubah isinya. */
 const UNDUHAN = [
-  { nama: "Aplikasi MAPPATABE'", ket: "Aplikasi ujian online untuk HP Android.", url: "https://drive.google.com/file/d/1iIxmfJWDDvB05de7ctGDhQraouwGKnjj/view?usp=sharing", untuk: "Siswa" }
+  { nama: "Aplikasi MAPPATABE'", ket: "Aplikasi ujian online untuk HP Android.", url: "https://drive.google.com/file/d/1iIxmfJWDDvB05de7ctGDhQraouwGKnjj/view?usp=sharing", untuk: "" }
 ];
 
 /* Langkah pemasangan di samping daftar unduhan. */
@@ -84,8 +84,8 @@ const CARA_PASANG = [
 
 /* Pengumuman: tambahkan blok baru di PALING ATAS. Situs menampilkan 5 terbaru. */
 const PENGUMUMAN = [
-  { tanggal: "2026-12-05", judul: "Pembagian rapor semester 1", isi: "Ganti teks ini dengan pengumuman Anda. Tulis tanggal, tempat, dan waktu secara jelas." },
-  { tanggal: "2026-11-20", judul: "Jadwal ujian semester", isi: "Ujian semester dimulai pada tanggal yang akan diumumkan oleh sekolah." }
+  { tanggal: "2026-12-05", judul: "Pembelajaran Semester Genap TA 2026/2027: " Pembelajaran TA 2026/2027 dimulai tanggal 4 Januari 2027. Diharapkan semua Siswa menyiapkan diri." },
+  
 ];
 
 /* BANK FOTO
