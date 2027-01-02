@@ -217,10 +217,16 @@ dialog::backdrop{background:rgba(8,26,20,.86)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* Animasi scroll */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
-.reveal.muncul{opacity:1;transform:none}
-.reveal:nth-child(2){transition-delay:.06s}.reveal:nth-child(3){transition-delay:.12s}.reveal:nth-child(4){transition-delay:.18s}.reveal:nth-child(5){transition-delay:.24s}.reveal:nth-child(6){transition-delay:.30s}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none!important}}
+.reveal{opacity:0;transform:translateY(36px);filter:blur(1px);transition:opacity .68s cubic-bezier(.2,.8,.2,1),transform .68s cubic-bezier(.2,.8,.2,1),filter .68s ease}
+.reveal.muncul{opacity:1;transform:none;filter:none}
+#layanan .pintu > a.reveal:nth-child(1),#layanan .pintu > div.reveal:nth-child(1){transition-delay:.05s}
+#layanan .pintu > a.reveal:nth-child(2),#layanan .pintu > div.reveal:nth-child(2){transition-delay:.12s}
+#layanan .pintu > a.reveal:nth-child(3),#layanan .pintu > div.reveal:nth-child(3){transition-delay:.19s}
+#layanan .pintu > a.reveal:nth-child(4),#layanan .pintu > div.reveal:nth-child(4){transition-delay:.26s}
+#layanan .pintu > a.reveal:nth-child(5),#layanan .pintu > div.reveal:nth-child(5){transition-delay:.33s}
+#layanan .pintu > a.reveal:nth-child(6),#layanan .pintu > div.reveal:nth-child(6){transition-delay:.40s}
+#layanan .pintu > a.reveal:nth-child(7),#layanan .pintu > div.reveal:nth-child(7){transition-delay:.47s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none!important}}
 </style>
 </head>
 <body>
@@ -524,6 +530,23 @@ function mulai(){
   /* Profil + sumber belajar */
   bagian("prf", () => {
     $("#prf").innerHTML = [["Berdiri", D.sk.berdiri], ["Akreditasi", "B"], ["Kepala sekolah", D.sk.kepsek], ["Alamat", D.sk.alamat], ["Lokasi", D.sk.lokasi]].filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("");
+    // Dokumen akreditasi — tampil di Profil
+    if(!$("#akreditasiBtn")){
+      const a = document.createElement("div");
+      a.id = "akreditasiBtn";
+      a.style.marginTop = "10px";
+      a.innerHTML = `<a href="https://drive.google.com/file/d/1e6kn3mkwGNwusJu9fEFRaqBOTXR3T_Jk/view?usp=sharing" data-pdf="https://drive.google.com/file/d/1e6kn3mkwGNwusJu9fEFRaqBOTXR3T_Jk/preview" data-judul="Sertifikat Akreditasi" class="tbl" style="font-size:14px;padding:9px 14px">Lihat Sertifikat Akreditasi →</a>`;
+      a.onclick = e => {
+        const b = e.target.closest("[data-pdf]");
+        if(!b) return;
+        e.preventDefault();
+        $("#pdfJudul").textContent = b.dataset.judul;
+        $("#pdfFrame").src = b.dataset.pdf;
+        $("#pdfOpen").href = b.dataset.pdf.replace("/preview","/view");
+        $("#pdfView").showModal();
+      };
+      $("#prf").after(a);
+    }
   });
 
   /* Visi */
@@ -645,8 +668,8 @@ function mulai(){
   /* ---------- Mulai ---------- */
   // Tandai elemen untuk animasi scroll
   const tandai = () => {
-    $$(".bagian .kartu, .bagian .wadah > .kartu, #layanan .pintu > a, #layanan .pintu > div, .sambut, .daftar article, .brs, .profil, .dafs > div, .kisi button, .ringkas .kartu-kecil, #kontak .kartu").forEach(el => el.classList.add("reveal"));
-    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("muncul"); io.unobserve(e.target); }}), {threshold:.12});
+    $$(".bagian .kartu, .bagian .wadah > .kartu, #layanan .pintu > a, #layanan .pintu > div, .sambut, .daftar article, .brs, .profil, #akreditasiBtn, .dafs > div, .kisi button, .ringkas .kartu-kecil, #kontak .kartu").forEach(el => el.classList.add("reveal"));
+    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("muncul"); io.unobserve(e.target); }}), {threshold:.15, rootMargin:"0px 0px -8% 0px"});
     $$(".reveal").forEach(el => io.observe(el));
     if(matchMedia("(prefers-reduced-motion:reduce)").matches) $$(".reveal").forEach(el => el.classList.add("muncul"));
   };

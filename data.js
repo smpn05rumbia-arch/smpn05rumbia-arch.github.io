@@ -63,16 +63,15 @@ const LAYANAN = [
   { nama: "SILIMA", ket: "Sistem Informasi dan Administrasi: persuratan, presensi guru dan siswa, serta transkrip nilai.", url: "https://smpn05rumbia-arch.github.io/silima/", untuk: "Guru dan tenaga kependidikan" },
   { nama: "MAPPATABE'", ket: "Manajemen Perangkat Pembelajaran dan Asesmen Berbasis Elektronik.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
   { nama: "LONTARA", ket: "Layanan Online Data dan Rapor Siswa.", url: "https://smpn05rumbia-arch.github.io/eraport/", untuk: "guru" },
-  { nama: "Modul Ajar", ket: "Modul Ajar Mata Pelajaran.", url: "https://smpn05rumbia-arch.github.io/modul_ajar/", untuk: "guru" },
+  { nama: "Perpustakaan", ket: "Koleksi buku dan layanan perpustakaan digital.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/", untuk: "siswa" },
   { nama: "eRaport", ket: "Alternatif Eraport Online.", url: "https://smp5rumbiajpt.raportku.com/", untuk: "guru" },
-  { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "", untuk: "siswa" }
+  { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/baca/", untuk: "siswa" }
 ];
 
 /* Unduhan. Isi "url" dengan link Google Drive; jika kosong, tampil "Segera hadir".
    Untuk menambah berkas, salin satu baris { ... } lalu ubah isinya. */
 const UNDUHAN = [
-  { nama: "Aplikasi MAPPATABE'", ket: "Aplikasi ujian online untuk HP Android.", url: "https://drive.google.com/file/d/1iIxmfJWDDvB05de7ctGDhQraouwGKnjj/view?usp=sharing", untuk: "Siswa" },
-  { nama: "Dokumen Sekolah", ket: "Dokumen resmi sekolah (PDF).", url: "https://drive.google.com/file/d/1e6kn3mkwGNwusJu9fEFRaqBOTXR3T_Jk/view?usp=sharing", untuk: "" }
+  { nama: "Aplikasi MAPPATABE'", ket: "Aplikasi ujian online untuk HP Android.", url: "https://drive.google.com/file/d/1iIxmfJWDDvB05de7ctGDhQraouwGKnjj/view?usp=sharing", untuk: "Siswa" }
 ];
 
 /* Langkah pemasangan di samping daftar unduhan. */
