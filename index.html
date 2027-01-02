@@ -29,8 +29,8 @@ h2{font:700 clamp(30px,3.4vw,44px)/1.05 var(--serif);letter-spacing:-.02em}
 h3{font:700 20px/1.3 var(--sans)}
 :focus-visible{outline:3px solid var(--kuning);outline-offset:3px;border-radius:4px}
 [hidden]{display:none!important}
-.wadah{padding-inline:var(--tepi)}
-.bagian{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--garis)}
+.wadah{padding-inline:var(--tepi);max-width:1200px;margin-inline:auto}
+.bagian{padding-block:clamp(28px,4.5vw,52px);border-top:1px solid var(--garis)}
 .kicker{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--hijau);font-size:14px;font-weight:700}
 .kicker::before{content:"";flex:none;width:32px;height:3px;background:var(--kuning);border-radius:2px}
 .lede{margin-top:8px;max-width:42em;color:var(--redup);font-size:18px}
@@ -145,22 +145,33 @@ h3{font:700 20px/1.3 var(--sans)}
 
 /* Profil & kontak */
 .profil{display:grid;grid-template-columns:auto 1fr;margin-top:16px;border-top:1px solid var(--garis)}
-.profil dt,.profil dd{padding:13px 0;border-bottom:1px solid var(--garis)}
+.profil dt,.profil dd{padding:9px 0;border-bottom:1px solid var(--garis)}
 .profil dt{color:var(--redup);font-size:15px;padding-right:24px;white-space:nowrap}
 .profil dd{margin:0;font-weight:700}
-.sumber{border-top:1px solid var(--garis);margin-top:24px}
-.sumber .baris{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 0;border-bottom:1px solid var(--garis)}
+.sumber{border-top:1px solid var(--garis);margin-top:20px}
+.sumber .baris{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:11px 0;border-bottom:1px solid var(--garis)}
 .sumber b{font-weight:700}
 .sumber span{color:var(--redup);font-size:15px}
-#kontak{background:var(--hijau2);color:#fff;border-top:0;padding-bottom:60px}
+.sumber .baris div:last-child{color:var(--redup);font-size:14px}
+#kontak{background:var(--hijau2);color:#fff;border-top:0;padding-bottom:40px}
 #kontak h2{color:#fff}
-#kontak address{font-style:normal;margin-top:12px;color:#d7e6dc;font-size:18px;line-height:1.7;max-width:560px}
+#kontak address{font-style:normal;margin-top:8px;color:#d7e6dc;font-size:16px;line-height:1.6;max-width:560px}
 #kontak a{color:#fff}
-.sos{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.sos a{padding:12px 20px;border-radius:8px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:background .2s,color .2s}
-.sos a:first-child{background:var(--kuning);color:#2a1d00;box-shadow:none}
-.sos a:hover{background:#fff;color:var(--hijau2)}
-.kaki{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(40px,5vw,64px);padding-top:20px;border-top:1px solid rgba(255,255,255,.25);color:#b9c8cf;font-size:14px}
+.sos{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sos a{padding:0;border-radius:10px;box-shadow:none;color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s;display:inline-grid;place-items:center;width:44px;height:44px;background:rgba(255,255,255,.14)}
+.sos a:first-child{background:#25D366}
+.sos a:nth-child(2){background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.sos a:nth-child(3){background:#000000}
+.sos a:nth-child(4){background:var(--kuning);color:#1a1a1a}
+.sos a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.sos a svg{width:20px;height:20px;fill:currentColor;display:block}
+.kaki{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);color:#b9c8cf;font-size:14px}
+
+/* Ringkas: info cards */
+.ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.ringkas .kartu-kecil{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:14px 16px}
+.ringkas .kartu-kecil b{display:block;font:700 15px/1.2 var(--sans);color:var(--tinta)}
+.ringkas .kartu-kecil span{display:block;margin-top:4px;font-size:14px;color:var(--redup);line-height:1.4}
 
 /* Dialog */
 dialog{border:0;padding:0;color:var(--tinta);max-width:none;max-height:none}
@@ -177,6 +188,14 @@ dialog::backdrop{background:rgba(8,26,20,.86)}
 #besar .bulat{border-color:rgba(255,255,255,.5);color:#fff}
 #besar .bulat:hover{background:#fff;color:var(--hijau2)}
 .kosong{color:var(--redup);padding:14px 0}
+#pdfView{width:min(960px,100vw - 24px);height:min(88vh,900px);background:#fff;border-radius:12px;overflow:hidden;display:none;flex-direction:column}
+#pdfView[open]{display:flex}
+#pdfView::backdrop{background:rgba(8,26,20,.86)}
+.pdf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--garis);background:var(--alas)}
+.pdf-head b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdf-head button{border:0;background:#fff;border-radius:7px;padding:6px 10px;font-weight:700}
+#pdfFrame{flex:1;border:0;width:100%;background:#fff}
+#pdfOpen{margin:10px 16px 14px;align-self:flex-start}
 
 /* Responsif */
 @media(max-width:999px){
@@ -197,6 +216,11 @@ dialog::backdrop{background:rgba(8,26,20,.86)}
   .profil dt{padding-right:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Animasi scroll */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.muncul{opacity:1;transform:none}
+.reveal:nth-child(2){transition-delay:.06s}.reveal:nth-child(3){transition-delay:.12s}.reveal:nth-child(4){transition-delay:.18s}.reveal:nth-child(5){transition-delay:.24s}.reveal:nth-child(6){transition-delay:.30s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none!important}}
 </style>
 </head>
 <body>
@@ -289,8 +313,11 @@ dialog::backdrop{background:rgba(8,26,20,.86)}
       <p class="kicker">Profil</p>
       <h2 id="jdProfil">Sekolah dalam angka dan nama</h2>
       <p class="lede">Data pokok sekolah. Untuk perubahan data, hubungi tata usaha.</p>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <a href="https://dapo.kemendikdasmen.go.id/sekolah?npsn=40314628" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--biru);background:#fff;border:1px solid var(--garis);border-radius:999px;padding:6px 12px">NPSN 40314628 · Akreditasi B · Lihat di Dapodik →</a>
+        <span style="font-size:12px;color:var(--redup)">80 peserta didik · 11 PTK · 4 rombel · Ganjil 2026/2027</span>
+      </div>
       <dl class="profil" id="prf"></dl>
-      <div class="sumber" id="buku"></div>
     </div>
   </div>
 </section>
@@ -359,6 +386,8 @@ dialog::backdrop{background:rgba(8,26,20,.86)}
     </div>
   </figure>
 </dialog>
+
+<dialog id="pdfView" aria-labelledby="pdfJudul"><div class="pdf-head"><b id="pdfJudul"></b><button type="button" data-tutup>✕ Tutup</button></div><iframe id="pdfFrame" title="Pratinjau PDF" loading="lazy" allow="fullscreen"></iframe><a id="pdfOpen" class="tbl" target="_blank" rel="noopener">Buka di tab baru →</a></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="gKuda" viewBox="0 0 1378 763"><path fill="currentColor" fill-rule="evenodd" d="M790 757C779 748 765 705 762 670C761 658 760 655 750 645C737 630 721 622 680 611C627 596 602 579 590 549C586 537 582 535 569 538C564 539 556 541 550 542C520 548 483 558 472 564C463 568 463 569 462 591C461 602 461 613 460 617C455 638 458 656 470 671C472 674 477 680 479 684C482 687 486 693 489 696C504 716 501 723 479 717C462 712 458 710 448 701C433 687 429 668 436 635C438 622 439 603 436 596C435 592 434 589 434 588C434 588 431 580 428 571C420 551 420 548 427 539C434 530 453 520 481 509C524 493 543 477 542 456C542 440 538 432 525 422C520 418 512 409 507 400C494 379 495 347 508 321C511 314 511 310 507 307C503 304 500 305 485 312C431 340 393 352 356 352C331 352 318 350 265 335C260 334 253 332 250 332C244 331 235 327 235 326C235 325 239 324 253 321C271 318 282 310 285 299C288 290 285 286 267 276C257 271 249 265 236 254C205 229 198 225 181 218C167 213 125 204 114 204C111 204 105 203 100 202C96 202 87 200 80 200C73 200 64 198 60 198C56 197 51 196 48 196C43 196 27 193 13 190C7 189 4 188 4 186C4 185 20 181 30 180C34 179 41 178 46 178C50 177 56 176 59 176C62 176 68 175 73 174C86 172 181 172 192 174C197 175 203 176 205 176C208 176 214 177 218 178C223 179 228 180 230 180C232 180 237 181 241 182C246 183 255 185 262 186C268 187 278 189 282 190C304 195 340 194 363 190C395 183 408 183 435 189C466 196 506 225 530 257C542 272 544 273 559 264C589 245 606 241 644 240C670 239 724 240 745 243C775 246 822 243 835 238C837 237 843 236 849 235C861 234 893 224 902 219C928 206 955 186 970 168C974 163 975 163 975 153C977 131 988 120 1017 113C1032 109 1033 108 1034 97C1035 87 1037 84 1050 78C1059 74 1078 68 1083 68C1093 68 1107 61 1113 54C1118 47 1131 38 1152 25C1170 16 1199 4 1207 4C1214 4 1226 10 1244 22C1250 27 1277 38 1298 45C1332 58 1357 72 1361 81C1363 87 1357 96 1344 103C1334 108 1333 110 1337 123C1339 132 1340 133 1352 163C1379 226 1380 240 1360 249C1339 258 1320 246 1285 202C1266 179 1242 160 1232 160C1223 160 1203 178 1195 194C1185 214 1183 225 1182 276C1181 326 1180 338 1170 363C1163 381 1163 381 1198 391C1257 407 1283 425 1291 455C1295 466 1298 520 1298 559C1298 577 1298 578 1302 590C1306 604 1306 608 1303 618C1298 640 1292 641 1271 625C1245 605 1245 606 1253 596C1262 582 1269 560 1269 541C1269 532 1266 509 1264 504C1263 503 1262 495 1262 488C1260 443 1226 429 1154 442C1148 443 1142 444 1140 444C1139 444 1134 445 1130 446C1125 447 1120 448 1118 448C1116 448 1111 449 1107 450C1102 451 1097 452 1093 451C1085 451 1082 453 1077 459C1074 464 1073 480 1075 488C1076 490 1077 495 1078 498C1078 502 1079 506 1080 508C1082 512 1083 529 1082 535C1081 544 1071 552 1058 555C1040 558 1032 559 1016 560C998 561 988 562 981 566C975 569 917 577 914 575C913 575 911 571 909 567C905 557 905 554 913 547C924 537 937 533 963 533C980 533 980 533 983 536C989 542 1025 542 1034 536C1046 527 1044 517 1022 476C1016 466 1013 458 1007 444C1003 432 1000 431 980 438C973 440 964 443 960 443C956 443 943 446 931 448C908 453 875 457 851 459C837 459 837 459 833 456C830 453 828 452 825 452C822 452 817 451 812 450C787 444 782 443 772 439C766 437 757 434 751 432C737 426 737 426 717 449C711 456 702 465 699 469C692 476 689 481 689 485C689 487 686 495 682 505C670 533 669 546 677 558C682 565 693 572 701 572C703 572 709 573 715 575C745 582 765 592 782 610C798 627 805 641 816 685C821 702 827 717 837 732C841 738 841 739 841 744C840 753 838 757 835 758C831 760 793 759 790 757Z"/></symbol>
@@ -446,7 +475,7 @@ function mulai(){
 
   /* Sambutan */
   bagian("petik", () => {
-    const par = String(D.sk.sambutan || "").split(/\\n\\s*\\n/).map(s => s.trim()).filter(Boolean);
+    const par = String(D.sk.sambutan || "").split(/\\n\s*\\n/).map(s => s.trim()).filter(Boolean);
     if(!par.length){ $("#sambutan").hidden = true; return; }
     if(D.sk.fotoKepsek){ $("#fotoKepsek").src = D.sk.fotoKepsek; } else { $("#fotoKepsek").hidden = true; }
     $("#petik").innerHTML = par.slice(0, 3).map(p => `<p>${esc(p)}</p>`).join("");
@@ -454,14 +483,33 @@ function mulai(){
     $("#bacaSurat").onclick = () => { $("#surat").showModal(); $("#surat").scrollTop = 0; };
   });
 
+  // Helper Drive → preview
+  const drivePreview = u => {
+    const m = String(u).match(/drive\.google\.com\/file\/d\/([^/]+)/);
+    if(m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+    if(/\.pdf(\?|$)/i.test(u)) return u;
+    return "";
+  };
+
   /* Unduhan */
   bagian("und", () => {
     $("#und").innerHTML = D.und.map(l => {
       const u = url(l.url);
-      return `<div class="brs"><div><b>${esc(l.nama)}</b><span>${esc(l.ket)}${l.untuk ? ` · ${esc(l.untuk)}` : ""}</span></div>${u ? `<a class="tbl" href="${u}" ${LUAR} aria-label="Unduh ${esc(l.nama)}">Unduh<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>` : `<span class="kosong">Segera hadir</span>`}</div>`;
+      const pv = drivePreview(u);
+      const lihat = pv ? `<button type="button" class="tbl garis" data-pdf="${esc(pv)}" data-judul="${esc(l.nama)}">Lihat</button>` : "";
+      return `<div class="brs"><div><b>${esc(l.nama)}</b><span>${esc(l.ket)}${l.untuk ? ` · ${esc(l.untuk)}` : ""}</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">${lihat}${u ? `<a class="tbl" href="${u}" ${LUAR} aria-label="Unduh ${esc(l.nama)}">Unduh<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>` : `<span class="kosong">Segera hadir</span>`}</div></div>`;
     }).join("") || '<p class="kosong">Belum ada berkas.</p>';
     $("#cara").innerHTML = D.cara.map(c => `<li>${esc(c)}</li>`).join("");
     $("#jdCara").hidden = !D.cara.length;
+    $("#und").onclick = e => {
+      const b = e.target.closest("[data-pdf]");
+      if(!b) return;
+      $("#pdfJudul").textContent = b.dataset.judul;
+      $("#pdfFrame").src = b.dataset.pdf;
+      $("#pdfOpen").href = b.dataset.pdf.replace("/preview","/view");
+      $("#pdfView").showModal();
+    };
+    $("#pdfView").addEventListener("close", () => { $("#pdfFrame").src = ""; });
   });
 
   /* Pengumuman */
@@ -475,12 +523,7 @@ function mulai(){
 
   /* Profil + sumber belajar */
   bagian("prf", () => {
-    $("#prf").innerHTML = [["Berdiri", D.sk.berdiri], ["Kepala sekolah", D.sk.kepsek], ["Alamat", D.sk.alamat], ["Lokasi", D.sk.lokasi]].filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("");
-    const b = D.lay.filter(l => /modul|book|buku|pustaka/i.test(l.nama));
-    $("#buku").innerHTML = [["Sumber belajar", ""]].concat(b.map(l => {
-      const u = url(l.url);
-      return [`<b>${esc(l.nama)}</b>`, u ? `<a class="tbl garis" href="${u}" ${LUAR}>Buka<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : `<span class="kosong">Segera hadir</span>`];
-    })).map(x => `<div class="baris"><div>${x[0]}</div><div>${x[1]}</div></div>`).join("");
+    $("#prf").innerHTML = [["Berdiri", D.sk.berdiri], ["Akreditasi", "B"], ["Kepala sekolah", D.sk.kepsek], ["Alamat", D.sk.alamat], ["Lokasi", D.sk.lokasi]].filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("");
   });
 
   /* Visi */
@@ -499,10 +542,20 @@ function mulai(){
 
   /* Kontak */
   bagian("adr", () => {
-    const wa = String(D.sk.WA || "").replace(/\\D/g, "").replace(/^0/, "62");
+    const wa = String(D.sk.WA || "").replace(/\D/g, "").replace(/^0/, "62");
     const ak = (v, p) => { v = String(v || "").trim(); return !v ? "" : url(v) || esc(p + v.replace(/^@/, "")); };
     $("#adr").innerHTML = [esc(D.sk.alamat), D.sk.email && `<a href="mailto:${esc(D.sk.email)}">${esc(D.sk.email)}</a>`, wa && `WhatsApp ${esc(D.sk.WA)}`].filter(Boolean).join("<br>");
-    $("#sos").innerHTML = [[wa && "https://wa.me/" + wa, "Kirim WhatsApp"], [ak(D.sk.instagram, "https://www.instagram.com/"), "Instagram"], [ak(D.sk.tiktok, "https://www.tiktok.com/@"), "TikTok"], [url(D.sk.peta), "Lihat di peta"]].filter(x => x[0]).map(x => `<a href="${x[0]}" ${LUAR}>${x[1]}</a>`).join("");
+    const WA_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.1 4.9A10 10 0 0 0 4.6 19.1L3 22l3-1.1A10 10 0 0 0 19.1 4.9ZM12 20.2a8.2 8.2 0 0 1-4.1-1.1l-.3-.2-2.1.7.7-2-.2-.3A8.2 8.2 0 0 1 12 3.8a8.2 8.2 0 0 1 8.2 8.2A8.2 8.2 0 0 1 12 20.2ZM16.6 14c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.4.1l-1 1.1c-.1.1-.2.2-.4.1a6.5 6.5 0 0 1-2.9-2.5c-.2-.3.2-.4.6-1 .1-.2 0-.3 0-.4l-.6-1.5c-.1-.3-.3-.2-.4-.2h-.4a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 8.8 11c.1.5.4 1.1.8 1.6.5.6 1 1.1 1.6 1.6.6.5 1.1.8 1.6 1 .4.2.8.1 1-.2l.7-1c.1-.2.1-.3 0-.4Z"/></svg>`;
+    const IG_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Zm0 7.9A3.1 3.1 0 1 1 12 8.9a3.1 3.1 0 0 1 0 6.2ZM17.8 7A1.1 1.1 0 1 1 15.6 7a1.1 1.1 0 0 1 2.2 0ZM21.4 7.6A5.5 5.5 0 0 0 19.9 3.7 5.5 5.5 0 0 0 16 2.2C14.4 2.1 9.6 2.1 8 2.2A5.5 5.5 0 0 0 4.1 3.7 5.5 5.5 0 0 0 2.6 7.6C2.5 9.2 2.5 14 2.6 15.6a5.5 5.5 0 0 0 1.5 3.9A5.5 5.5 0 0 0 8 21c1.6.1 6.4.1 8 0a5.5 5.5 0 0 0 3.9-1.5 5.5 5.5 0 0 0 1.5-3.9c.1-1.6.1-6.4 0-8Zm-1.7 9.4a3.8 3.8 0 0 1-2.1 2.1c-1.4.6-4.8.4-6.4.4s-5 0-6.4-.4A3.8 3.8 0 0 1 3.7 17c-.6-1.4-.4-4.8-.4-6.4s0-5 .4-6.4A3.8 3.8 0 0 1 5.8 3.7C7.2 3.1 10.6 3.3 12 3.3s4.8 0 6.4.4A3.8 3.8 0 0 1 20.5 5.8c.6 1.4.4 4.8.4 6.4s0 5-.4 6.4A3.8 3.8 0 0 1 19.7 17Z"/></svg>`;
+    const TT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.1a5.2 5.2 0 0 1-3.2-1.1V16a5.6 5.6 0 1 1-5-5.6c.3 0 .5 0 .8.1v2.7a2.9 2.9 0 1 0 2.2 2.8V2.8h2.6a5.2 5.2 0 0 0 2.6 4.3Z"/></svg>`;
+    const MAP_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 4.2 5.3 10.1 6.2 11.1.2.2.5.2.7 0C13.8 19.1 19 13.2 19 9A7 7 0 0 0 12 2Zm0 9.8A2.8 2.8 0 1 1 12 6.2a2.8 2.8 0 0 1 0 5.6Z"/></svg>`;
+    const links = [
+      [wa && "https://wa.me/" + wa, WA_SVG, "WhatsApp"],
+      [ak(D.sk.instagram, "https://www.instagram.com/"), IG_SVG, "Instagram"],
+      [ak(D.sk.tiktok, "https://www.tiktok.com/@"), TT_SVG, "TikTok"],
+      [url(D.sk.peta), MAP_SVG, "Peta"]
+    ].filter(x => x[0]);
+    $("#sos").innerHTML = links.map(x => `<a href="${x[0]}" ${LUAR} aria-label="${x[2]}">${x[1]}</a>`).join("");
   });
 
   /* ---------- Foto ---------- */
@@ -590,11 +643,19 @@ function mulai(){
   $("#menu").onclick = e => { if(e.target.closest("a")) menu(false); };
 
   /* ---------- Mulai ---------- */
+  // Tandai elemen untuk animasi scroll
+  const tandai = () => {
+    $$(".bagian .kartu, .bagian .wadah > .kartu, #layanan .pintu > a, #layanan .pintu > div, .sambut, .daftar article, .brs, .profil, .dafs > div, .kisi button, .ringkas .kartu-kecil, #kontak .kartu").forEach(el => el.classList.add("reveal"));
+    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("muncul"); io.unobserve(e.target); }}), {threshold:.12});
+    $$(".reveal").forEach(el => io.observe(el));
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches) $$(".reveal").forEach(el => el.classList.add("muncul"));
+  };
   urut = bank.slice(); di = 0;
   ikonJeda();
   tampilSlide(0);
   jalankan();
   album();
+  tandai();
 
   daftarRepo().then(p => {
     const ada = new Set(bank.map(f => decodeURIComponent(f.src).toLowerCase()));
@@ -605,7 +666,7 @@ function mulai(){
     bank = [...bertgl, ...daftarManual, ...baru.filter(f => !f.tgl)];
     urut = bank.slice(); di = 0;
     tampilSlide(0);
-    album();
+    album(); tandai();
   });
 }
 </script>
