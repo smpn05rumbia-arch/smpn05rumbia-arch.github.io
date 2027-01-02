@@ -64,8 +64,8 @@ const LAYANAN = [
   { nama: "MAPPATABE'", ket: "Manajemen Perangkat Pembelajaran dan Asesmen Berbasis Elektronik.", url: "https://smpn05rumbia-arch.github.io/cbt_ujian_5rumbia/", untuk: "Siswa dan guru" },
   { nama: "LONTARA", ket: "Layanan Online Data dan Rapor Siswa.", url: "https://smpn05rumbia-arch.github.io/newraport/", untuk: "guru" },
   { nama: "Perpustakaan", ket: "Koleksi buku dan layanan perpustakaan digital.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/", untuk: "siswa" },
-  
-  { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/baca/", untuk: "siswa" }
+  { nama: "Ebook", ket: "Kumpulan buku elektronik sebagai sumber belajar alternatif.", url: "https://smpn05rumbia-arch.github.io/perpus5rumbia/baca/", untuk: "siswa"},
+  { nama: "PPDB TA 2027-2028", ket: "Penerimaan Peserta Didik Baru Tahun Ajaran 2027-2028.", url: "", untuk: "calon siswa"},
 ];
 
 /* Unduhan. Isi "url" dengan link Google Drive; jika kosong, tampil "Segera hadir".
