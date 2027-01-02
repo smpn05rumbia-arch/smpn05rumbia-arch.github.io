@@ -84,7 +84,7 @@ const CARA_PASANG = [
 
 /* Pengumuman: tambahkan blok baru di PALING ATAS. Situs menampilkan 5 terbaru. */
 const PENGUMUMAN = [
-  { tanggal: "2026-12-05", judul: "Pembelajaran Semester 2 ", isi: "Pembelajaran Semester 2 (Genap) TA 2026-2027 dimulai tanggal 4 Januari 20207. Diharapkan semua Peserta didik menyiapkan diri." },
+  { tanggal: "2027-01-01", judul: "Pembelajaran Semester 2 ", isi: "Pembelajaran Semester 2 (Genap) TA 2026-2027 dimulai tanggal 4 Januari 20207. Diharapkan semua Peserta didik menyiapkan diri." },
   
 ];
 
