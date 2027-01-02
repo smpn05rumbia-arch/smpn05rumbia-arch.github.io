@@ -84,8 +84,8 @@ const CARA_PASANG = [
 
 /* Pengumuman: tambahkan blok baru di PALING ATAS. Situs menampilkan 5 terbaru. */
 const PENGUMUMAN = [
-  { tanggal: "2026-12-05", judul: "Pembagian rapor semester 1", isi: "Ganti teks ini dengan pengumuman Anda. Tulis tanggal, tempat, dan waktu secara jelas." },
-  { tanggal: "2026-11-20", judul: "Jadwal ujian semester", isi: "Ujian semester dimulai pada tanggal yang akan diumumkan oleh sekolah." }
+  { tanggal: "2026-12-05", judul: "Pembelajaran Semester 2 ", isi: "Pembelajaran Semester 2 (Genap) TA 2026-2027 dimulai tanggal 4 Januari 20207. Diharapkan semua Peserta didik menyiapkan diri." },
+  
 ];
 
 /* BANK FOTO
