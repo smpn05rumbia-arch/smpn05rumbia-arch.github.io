@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Peserta Didik Baru TA 2027/2028 — UPT SMP Negeri Satap 5 Rumbia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aleo:wght@600;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --biru: #1f4f96;
+      --biru-gelap: #163a70;
+      --hijau: #1d4a3a;
+      --kuning: #ffc93c;
+      --merah: #93292a;
+      --tinta: #16243f;
+      --redup: #4b5d7a;
+      --garis: #c8d6eb;
+      --garis-kuat: #9db4d6;
+      --kartu: #ffffff;
+      --alas: #f4f7fc;
+      --radius: 12px;
+      --bayang: 0 6px 20px rgba(22, 36, 63, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Andika", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--tinta);
+      background: linear-gradient(180deg, #dbe8fb 0%, #eaf0fb 30%, #fff6d6 100%) fixed;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+      font-family: "Aleo", Georgia, serif;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--tinta);
+    }
+
+    .wadah {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Header */
+    .kepala {
+      background: var(--biru);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--bayang);
+      border-bottom: 5px solid var(--kuning);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .kepala img {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 10px;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+
+    .kepala-teks {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .kepala-label {
+      display: inline-block;
+      background: var(--kuning);
+      color: var(--tinta);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .kepala h1 {
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      color: #fff;
+    }
+
+    .kepala p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: #e6eefc;
+    }
+
+    /* Toolbar aksi cepat */
+    .alat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .alat-tombol {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Tab */
+    .tab-grup {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--garis);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--redup);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.aktif {
+      background: var(--biru);
+      color: #fff;
+    }
+
+    .lencana {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--kuning);
+      color: var(--tinta);
+    }
+
+    .tautan-kembali {
+      font-size: 0.85rem;
+      color: var(--biru);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--garis);
+    }
+
+    .tautan-kembali:hover {
+      background: #fff;
+    }
+
+    /* Kartu bagian formulir */
+    .kartu {
+      background: var(--kartu);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      box-shadow: var(--bayang);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .kartu-judul {
+      background: var(--alas);
+      border-bottom: 1px solid var(--garis);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nomor-bag {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--biru);
+      color: #fff;
+      font-family: "Aleo", Georgia, serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kartu-judul h2 {
+      font-size: 1.05rem;
+      color: var(--tinta);
+    }
+
+    .kartu-judul > span:last-child:not(.nomor-bag) {
+      font-size: 0.8rem;
+      color: var(--redup);
+      margin-left: auto;
+    }
+
+    .kartu-isi {
+      padding: 18px;
+    }
+
+    .kisi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .penuh {
+      grid-column: 1 / -1;
+    }
+
+    .bidang {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bidang label {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--tinta);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wajib {
+      color: var(--merah);
+      margin-left: 2px;
+    }
+
+    .hitung-digit {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--redup);
+    }
+
+    .hitung-digit.pas {
+      color: var(--hijau);
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--garis);
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--biru);
+      box-shadow: 0 0 0 3px rgba(31, 79, 150, 0.14);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .petunjuk {
+      font-size: 0.8rem;
+      color: var(--redup);
+      margin: 0;
+    }
+
+    .galat-teks {
+      font-size: 0.78rem;
+      color: var(--merah);
+      font-weight: 700;
+      display: none;
+    }
+
+    .bidang.salah input,
+    .bidang.salah select,
+    .bidang.salah textarea {
+      border-color: var(--merah);
+      background: #fff7f7;
+    }
+
+    .bidang.salah .galat-teks {
+      display: block;
+    }
+
+    /* Radio & pilihan jalur */
+    .pilihan-jalur {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .opsi-kartu {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 11px;
+      border: 1.5px solid var(--garis);
+      border-radius: 9px;
+      cursor: pointer;
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .opsi-kartu:has(input:checked) {
+      border-color: var(--biru);
+      background: #eef4fd;
+    }
+
+    .opsi-kartu input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opsi-kartu strong {
+      font-size: 0.88rem;
+      color: var(--tinta);
+    }
+
+    .opsi-kartu small {
+      font-size: 0.74rem;
+      color: var(--redup);
+      line-height: 1.3;
+    }
+
+    .pilihan-inline {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .opsi-inline {
+      flex: 1 1 120px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--garis);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+
+    .opsi-inline:has(input:checked) {
+      border-color: var(--biru);
+      background: #eef4fd;
+      font-weight: 700;
+    }
+
+    .opsi-inline input {
+      accent-color: var(--biru);
+      margin: 0;
+    }
+
+    /* Daftar cek berkas */
+    .daftar-berkas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 14px;
+    }
+
+    .cek-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 1px solid var(--garis);
+      border-radius: 8px;
+      background: var(--alas);
+      cursor: pointer;
+      font-size: 0.87rem;
+    }
+
+    .cek-item:has(input:checked) {
+      border-color: var(--hijau);
+      background: #edf6f2;
+    }
+
+    .cek-item input {
+      accent-color: var(--hijau);
+      margin-top: 3px;
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+    }
+
+    .cek-item small {
+      display: block;
+      color: var(--redup);
+      font-size: 0.76rem;
+    }
+
+    /* Pernyataan & tombol kirim */
+    .pernyataan {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #fff8e1;
+      border: 1.5px solid #e6c555;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .pernyataan input {
+      accent-color: var(--biru);
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .aksi-form {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tombol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+
+    .tombol:active {
+      transform: translateY(1px);
+    }
+
+    .tombol:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .tombol-utama {
+      background: var(--biru);
+      color: #fff;
+    }
+
+    .tombol-utama:hover:not(:disabled) {
+      background: var(--biru-gelap);
+    }
+
+    .tombol-hijau {
+      background: #1e7f43;
+      color: #fff;
+    }
+
+    .tombol-hijau:hover:not(:disabled) {
+      background: #176635;
+    }
+
+    .tombol-netral {
+      background: #fff;
+      color: var(--tinta);
+      border: 1.5px solid var(--garis-kuat);
+    }
+
+    .tombol-netral:hover:not(:disabled) {
+      background: var(--alas);
+    }
+
+    .tombol-merah {
+      background: #fff;
+      color: var(--merah);
+      border: 1.5px solid #e0b4b4;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+
+    .tombol-merah:hover {
+      background: #fff0f0;
+    }
+
+    .tombol-kecil {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 7px;
+      border-width: 1.5px;
+      border-style: solid;
+    }
+
+    .catatan-simpan {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px dashed var(--garis-kuat);
+      font-size: 0.81rem;
+      color: var(--redup);
+    }
+
+    .peringatan-atas {
+      display: none;
+      background: #fff0f0;
+      border: 1.5px solid var(--merah);
+      color: var(--merah);
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .peringatan-atas.tampil {
+      display: block;
+    }
+
+    /* Subjudul grup dalam kartu */
+    .subjudul {
+      grid-column: 1 / -1;
+      font-family: "Aleo", Georgia, serif;
+      font-size: 0.94rem;
+      color: var(--biru);
+      border-bottom: 1px solid var(--garis);
+      padding-bottom: 4px;
+      margin-top: 4px;
+    }
+
+    /* Panel Bukti Pendaftaran */
+    .bukti-kop {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 3px double var(--tinta);
+      margin-bottom: 14px;
+    }
+
+    .bukti-kop img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .bukti-kop h2 {
+      font-size: 1.15rem;
+      color: var(--tinta);
+    }
+
+    .bukti-kop p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--redup);
+    }
+
+    .nomor-reg-kotak {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #eef4fd;
+      border: 1.5px solid var(--biru);
+      border-radius: 9px;
+      padding: 11px 15px;
+      margin-bottom: 10px;
+    }
+
+    .nomor-reg-kotak small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--redup);
+    }
+
+    .nomor-reg-kotak strong {
+      font-family: "Aleo", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--biru);
+      letter-spacing: 0.03em;
+    }
+
+    .status-simpan {
+      margin: 0 0 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--hijau);
+    }
+
+    .status-simpan.lokal {
+      color: #8a5a00;
+    }
+
+    .tabel-ringkas {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      margin-bottom: 14px;
+    }
+
+    .tabel-ringkas th,
+    .tabel-ringkas td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid #e3ebf5;
+      vertical-align: top;
+    }
+
+    .tabel-ringkas th {
+      width: 34%;
+      color: var(--redup);
+      font-weight: 700;
+    }
+
+    .tabel-ringkas tr.pemisah td {
+      background: var(--alas);
+      font-weight: 700;
+      color: var(--biru);
+      padding-top: 8px;
+      padding-bottom: 6px;
+    }
+
+    .tanda-tangan {
+      display: none;
+      margin-top: 26px;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .tanda-tangan .ruang {
+      height: 58px;
+    }
+
+    .tanda-tangan .garis-ttd {
+      display: inline-block;
+      min-width: 170px;
+      border-top: 1px solid var(--tinta);
+      padding-top: 4px;
+      font-weight: 700;
+    }
+
+    /* Login panitia & rekap */
+    .login-kotak {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .rekap-atas {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pil-sumber {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .pil-sumber.online {
+      background: #e3f5ea;
+      color: #15653a;
+    }
+
+    .pil-sumber.lokal {
+      background: #fff3cd;
+      color: #7a5600;
+    }
+
+    .pil-sumber.galat {
+      background: #fde8e8;
+      color: var(--merah);
+    }
+
+    .ringkasan-box {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      border: 1px solid var(--garis);
+      border-radius: 9px;
+      padding: 9px 10px;
+      background: var(--alas);
+    }
+
+    .stat small {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--redup);
+      line-height: 1.25;
+    }
+
+    .stat strong {
+      font-family: "Aleo", Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--biru);
+      line-height: 1.2;
+    }
+
+    .stat.total {
+      background: var(--biru);
+      border-color: var(--biru);
+    }
+
+    .stat.total small,
+    .stat.total strong {
+      color: #fff;
+    }
+
+    .stat.total small {
+      color: #dce8fb;
+    }
+
+    .rekap-alat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .rekap-alat input[type="text"] {
+      flex: 1 1 210px;
+      max-width: 320px;
+    }
+
+    .rekap-alat select {
+      flex: 0 1 170px;
+    }
+
+    .rekap-tombol {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .tabel-bungkus {
+      overflow-x: auto;
+      border: 1px solid var(--garis);
+      border-radius: 9px;
+    }
+
+    .tabel-rekap {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+      font-size: 0.86rem;
+    }
+
+    .tabel-rekap th {
+      background: var(--alas);
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1.5px solid var(--garis);
+      font-size: 0.8rem;
+      color: var(--redup);
+      white-space: nowrap;
+    }
+
+    .tabel-rekap td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e6edf6;
+      vertical-align: middle;
+    }
+
+    .tabel-rekap tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .pil-jalur {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #e9f0fa;
+      color: var(--biru);
+      white-space: nowrap;
+    }
+
+    .kosong {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--redup);
+      font-size: 0.92rem;
+    }
+
+    .kaki {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.81rem;
+      color: var(--redup);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Area cetak rekap (hanya tampil saat dicetak) */
+    #areaCetakRekap {
+      display: none;
+    }
+
+    .cetak-kop {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px double #000;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cetak-kop img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    .cetak-kop strong {
+      display: block;
+      font-family: "Aleo", Georgia, serif;
+      font-size: 14pt;
+      line-height: 1.2;
+    }
+
+    .cetak-kop span {
+      font-size: 9pt;
+    }
+
+    .cetak-judul {
+      text-align: center;
+      font-size: 12pt;
+      margin: 8px 0;
+    }
+
+    .cetak-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 8.5pt;
+      margin-bottom: 8px;
+    }
+
+    .tabel-cetak {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+    }
+
+    .tabel-cetak th,
+    .tabel-cetak td {
+      border: 1px solid #444;
+      padding: 3px 4px;
+      vertical-align: top;
+    }
+
+    .tabel-cetak th {
+      background: #e9f0fa;
+      text-align: center;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .tabel-cetak thead {
+      display: table-header-group;
+    }
+
+    .tabel-cetak tr {
+      page-break-inside: avoid;
+    }
+
+    .ringkas-cetak {
+      margin-top: 8px;
+      font-size: 8.5pt;
+    }
+
+    .ttd-cetak {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      font-size: 9pt;
+    }
+
+    .ttd-cetak > div {
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .ttd-cetak .ruang2 {
+      height: 46px;
+    }
+
+    /* Responsif HP */
+    @media (max-width: 720px) {
+      .pilihan-jalur {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .daftar-berkas {
+        grid-template-columns: 1fr;
+      }
+      .ringkasan-box {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .wadah {
+        padding: 12px 12px 36px;
+      }
+      .kepala {
+        padding: 16px;
+        gap: 12px;
+      }
+      .kepala img {
+        width: 54px;
+        height: 54px;
+      }
+      .kisi {
+        grid-template-columns: 1fr;
+      }
+      .kartu-isi {
+        padding: 14px;
+      }
+      .aksi-form .tombol {
+        width: 100%;
+      }
+      .kartu-judul > span:last-child:not(.nomor-bag) {
+        display: none;
+      }
+      .rekap-tombol {
+        margin-left: 0;
+        width: 100%;
+      }
+      .rekap-tombol .tombol {
+        flex: 1 1 auto;
+      }
+      .ringkasan-box {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Cetak */
+    @media print {
+      body {
+        background: #fff !important;
+        font-size: 10.5pt;
+      }
+
+      /* Bukti Pendaftaran (Potret) */
+      body.cetak-bukti .wadah {
+        max-width: none;
+        padding: 0;
+      }
+
+      body.cetak-bukti .kepala,
+      body.cetak-bukti .alat,
+      body.cetak-bukti #panelForm,
+      body.cetak-bukti #panelRekap,
+      body.cetak-bukti #areaCetakRekap,
+      body.cetak-bukti .kaki,
+      body.cetak-bukti .aksi-bukti,
+      body.cetak-bukti .catatan-simpan {
+        display: none !important;
+      }
+
+      body.cetak-bukti #panelBukti {
+        display: block !important;
+      }
+
+      body.cetak-bukti #panelBukti .kartu {
+        border: 0;
+        box-shadow: none;
+        margin: 0;
+      }
+
+      body.cetak-bukti #panelBukti .kartu-judul {
+        display: none;
+      }
+
+      body.cetak-bukti #panelBukti .kartu-isi {
+        padding: 0;
+      }
+
+      body.cetak-bukti .tanda-tangan {
+        display: grid;
+      }
+
+      /* Rekap Panitia (Lanskap) */
+      body.cetak-rekap .wadah {
+        display: none !important;
+      }
+
+      body.cetak-rekap #areaCetakRekap {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wadah">
+    <header class="kepala">
+      <img src="logo.png" alt="Logo UPT SMP Negeri Satap 5 Rumbia">
+      <div class="kepala-teks">
+        <span class="kepala-label">PPDB · Tahun Ajaran 2027/2028</span>
+        <h1>Formulir Pendaftaran Calon Peserta Didik</h1>
+        <p>UPT SMP Negeri Satap 5 Rumbia · NPSN 40314628 · Desa Bontomanai, Kec. Rumbia, Kab. Jeneponto</p>
+      </div>
+    </header>
+
+    <div class="alat">
+      <div class="tab-grup" role="tablist" aria-label="Tampilan halaman">
+        <button type="button" class="tab-btn aktif" id="tabForm" role="tab" aria-selected="true">Formulir</button>
+        <button type="button" class="tab-btn" id="tabRekap" role="tab" aria-selected="false">
+          Rekap Panitia <span class="lencana" id="jumlahRekap">0</span>
+        </button>
+      </div>
+      <div class="alat-tombol">
+        <a class="tautan-kembali" href="https://smpn05rumbia-arch.github.io/" target="_blank" rel="noopener">Laman Sekolah →</a>
+      </div>
+    </div>
+
+    <!-- PANEL 1: FORMULIR PENDAFTARAN -->
+    <main id="panelForm">
+      <div class="peringatan-atas" id="peringatanAtas" role="alert"></div>
+
+      <form id="formPPDB" novalidate>
+        <!-- Bagian 1: Data Calon Peserta Didik -->
+        <section class="kartu">
+          <div class="kartu-judul">
+            <span class="nomor-bag">1</span>
+            <h2>Data Calon Peserta Didik</h2>
+            <span>Wajib bertanda *</span>
+          </div>
+          <div class="kartu-isi">
+            <div class="kisi">
+              <div class="bidang penuh" data-field="jalur">
+                <label>Jalur Pendaftaran <span class="wajib">*</span></label>
+                <div class="pilihan-jalur">
+                  <label class="opsi-kartu">
+                    <input type="radio" name="jalur" value="Domisili" checked>
+                    <strong>Domisili</strong>
+                    <small>Sesuai alamat KK</small>
+                  </label>
+                  <label class="opsi-kartu">
+                    <input type="radio" name="jalur" value="Afirmasi">
+                    <strong>Afirmasi</strong>
+                    <small>KIP / PKH / KKS</small>
+                  </label>
+                  <label class="opsi-kartu">
+                    <input type="radio" name="jalur" value="Prestasi">
+                    <strong>Prestasi</strong>
+                    <small>Nilai / piagam</small>
+                  </label>
+                  <label class="opsi-kartu">
+                    <input type="radio" name="jalur" value="Mutasi">
+                    <strong>Mutasi</strong>
+                    <small>Pindah tugas ortu</small>
+                  </label>
+                </div>
+                <span class="galat-teks">Pilih salah satu jalur pendaftaran.</span>
+              </div>
+
+              <div class="bidang penuh" data-field="nama">
+                <label for="nama">Nama Lengkap <span class="wajib">*</span></label>
+                <input type="text" id="nama" name="nama" placeholder="Sesuai Akta Kelahiran / Ijazah SD" autocomplete="name" required>
+                <span class="galat-teks">Nama lengkap wajib diisi.</span>
+              </div>
+
+              <div class="bidang" data-field="nisn">
+                <label for="nisn">
+                  <span>NISN <span class="wajib">*</span></span>
+                  <span class="hitung-digit" id="hitungNisn">0/10 digit</span>
+                </label>
+                <input type="text" id="nisn" name="nisn" inputmode="numeric" maxlength="10" placeholder="10 digit angka" required>
+                <span class="galat-teks">NISN harus terdiri dari 10 digit angka.</span>
+              </div>
+
+              <div class="bidang" data-field="nik">
+                <label for="nik">
+                  <span>NIK Siswa <span class="wajib">*</span></span>
+                  <span class="hitung-digit" id="hitungNik">0/16 digit</span>
+                </label>
+                <input type="text" id="nik" name="nik" inputmode="numeric" maxlength="16" placeholder="16 digit sesuai Kartu Keluarga" required>
+                <span class="galat-teks">NIK harus terdiri dari 16 digit angka.</span>
+              </div>
+
+              <div class="bidang" data-field="jk">
+                <label>Jenis Kelamin <span class="wajib">*</span></label>
+                <div class="pilihan-inline">
+                  <label class="opsi-inline">
+                    <input type="radio" name="jk" value="Laki-laki">
+                    <span>Laki-laki</span>
+                  </label>
+                  <label class="opsi-inline">
+                    <input type="radio" name="jk" value="Perempuan">
+                    <span>Perempuan</span>
+                  </label>
+                </div>
+                <span class="galat-teks">Pilih jenis kelamin.</span>
+              </div>
+
+              <div class="bidang" data-field="agama">
+                <label for="agama">Agama <span class="wajib">*</span></label>
+                <select id="agama" name="agama" required>
+                  <option value="">-- Pilih Agama --</option>
+                  <option value="Islam" selected>Islam</option>
+                  <option value="Kristen Protestan">Kristen Protestan</option>
+                  <option value="Katolik">Katolik</option>
+                  <option value="Hindu">Hindu</option>
+                  <option value="Buddha">Buddha</option>
+                  <option value="Konghucu">Konghucu</option>
+                </select>
+                <span class="galat-teks">Pilih agama.</span>
+              </div>
+
+              <div class="bidang" data-field="tempatLahir">
+                <label for="tempatLahir">Tempat Lahir <span class="wajib">*</span></label>
+                <input type="text" id="tempatLahir" name="tempatLahir" placeholder="Contoh: Jeneponto" required>
+                <span class="galat-teks">Tempat lahir wajib diisi.</span>
+              </div>
+
+              <div class="bidang" data-field="tanggalLahir">
+                <label for="tanggalLahir">Tanggal Lahir <span class="wajib">*</span></label>
+                <input type="date" id="tanggalLahir" name="tanggalLahir" min="2010-01-01" max="2018-12-31" required>
+                <span class="galat-teks">Tanggal lahir wajib diisi dengan benar.</span>
+              </div>
+
+              <div class="bidang" data-field="anakKe">
+                <label for="anakKe">Anak ke-</label>
+                <input type="number" id="anakKe" name="anakKe" min="1" max="20" placeholder="Contoh: 1">
+              </div>
+
+              <div class="bidang" data-field="jumlahSaudara">
+                <label for="jumlahSaudara">Jumlah Saudara Kandung</label>
+                <input type="number" id="jumlahSaudara" name="jumlahSaudara" min="0" max="20" placeholder="Contoh: 2">
+              </div>
+
+              <div class="bidang" data-field="tinggalBersama">
+                <label for="tinggalBersama">Tinggal Bersama</label>
+                <select id="tinggalBersama" name="tinggalBersama">
+                  <option value="Orang Tua">Orang Tua</option>
+                  <option value="Wali">Wali</option>
+                  <option value="Kerabat / Keluarga">Kerabat / Keluarga</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+
+              <div class="bidang" data-field="noHp">
+                <label for="noHp">No. HP / WhatsApp <span class="wajib">*</span></label>
+                <input type="tel" id="noHp" name="noHp" inputmode="tel" placeholder="Contoh: 0852xxxxxxxx" required>
+                <span class="galat-teks">Isi nomor HP/WhatsApp yang aktif (min. 9 digit).</span>
+              </div>
+
+              <div class="bidang penuh" data-field="alamat">
+                <label for="alamat">Alamat Lengkap <span class="wajib">*</span></label>
+                <textarea id="alamat" name="alamat" placeholder="Dusun / Jalan, RT/RW, Desa/Kelurahan, Kecamatan, Kabupaten" required></textarea>
+                <span class="galat-teks">Alamat lengkap wajib diisi.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bagian 2: Data Sekolah Asal -->
+        <section class="kartu">
+          <div class="kartu-judul">
+            <span class="nomor-bag">2</span>
+            <h2>Data Sekolah Asal</h2>
+            <span>SD / MI sederajat</span>
+          </div>
+          <div class="kartu-isi">
+            <div class="kisi">
+              <div class="bidang penuh" data-field="asalSekolah">
+                <label for="asalSekolah">Nama Sekolah Asal (SD/MI) <span class="wajib">*</span></label>
+                <input type="text" id="asalSekolah" name="asalSekolah" placeholder="Contoh: UPT SD Negeri 1 Rumbia" required>
+                <span class="galat-teks">Nama sekolah asal wajib diisi.</span>
+              </div>
+
+              <div class="bidang" data-field="statusSekolah">
+                <label for="statusSekolah">Status Sekolah Asal</label>
+                <select id="statusSekolah" name="statusSekolah">
+                  <option value="Negeri">Negeri</option>
+                  <option value="Swasta">Swasta</option>
+                </select>
+              </div>
+
+              <div class="bidang" data-field="npsnAsal">
+                <label for="npsnAsal">
+                  <span>NPSN Sekolah Asal</span>
+                  <span class="hitung-digit" id="hitungNpsn">opsional · 8 digit</span>
+                </label>
+                <input type="text" id="npsnAsal" name="npsnAsal" inputmode="numeric" maxlength="8" placeholder="8 digit angka (jika tahu)">
+                <span class="galat-teks">Jika diisi, NPSN harus 8 digit angka.</span>
+              </div>
+
+              <div class="bidang" data-field="tahunLulus">
+                <label for="tahunLulus">Tahun Lulus <span class="wajib">*</span></label>
+                <select id="tahunLulus" name="tahunLulus" required>
+                  <option value="2027" selected>2027</option>
+                  <option value="2026">2026</option>
+                  <option value="2025">2025</option>
+                </select>
+              </div>
+
+              <div class="bidang" data-field="noIjazah">
+                <label for="noIjazah">No. Ijazah / SKL (jika sudah ada)</label>
+                <input type="text" id="noIjazah" name="noIjazah" placeholder="Boleh dikosongkan jika belum terbit">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bagian 3: Data Orang Tua / Wali -->
+        <section class="kartu">
+          <div class="kartu-judul">
+            <span class="nomor-bag">3</span>
+            <h2>Data Orang Tua / Wali</h2>
+            <span>Sesuai Kartu Keluarga</span>
+          </div>
+          <div class="kartu-isi">
+            <div class="kisi">
+              <div class="subjudul">Data Ayah</div>
+              <div class="bidang" data-field="namaAyah">
+                <label for="namaAyah">Nama Lengkap Ayah <span class="wajib">*</span></label>
+                <input type="text" id="namaAyah" name="namaAyah" placeholder="Sesuai KK" required>
+                <span class="galat-teks">Nama ayah wajib diisi.</span>
+              </div>
+              <div class="bidang" data-field="pekerjaanAyah">
+                <label for="pekerjaanAyah">Pekerjaan Ayah</label>
+                <input type="text" id="pekerjaanAyah" name="pekerjaanAyah" placeholder="Contoh: Petani, Wiraswasta, PNS">
+              </div>
+
+              <div class="subjudul">Data Ibu</div>
+              <div class="bidang" data-field="namaIbu">
+                <label for="namaIbu">Nama Lengkap Ibu <span class="wajib">*</span></label>
+                <input type="text" id="namaIbu" name="namaIbu" placeholder="Sesuai KK" required>
+                <span class="galat-teks">Nama ibu wajib diisi.</span>
+              </div>
+              <div class="bidang" data-field="pekerjaanIbu">
+                <label for="pekerjaanIbu">Pekerjaan Ibu</label>
+                <input type="text" id="pekerjaanIbu" name="pekerjaanIbu" placeholder="Contoh: Ibu Rumah Tangga, Pedagang">
+              </div>
+
+              <div class="subjudul">Wali &amp; Penghasilan</div>
+              <div class="bidang" data-field="namaWali">
+                <label for="namaWali">Nama Wali (jika tinggal bersama wali)</label>
+                <input type="text" id="namaWali" name="namaWali" placeholder="Boleh dikosongkan">
+              </div>
+              <div class="bidang" data-field="penghasilan">
+                <label for="penghasilan">Penghasilan Orang Tua / Bulan</label>
+                <select id="penghasilan" name="penghasilan">
+                  <option value="">-- Pilih Rentang --</option>
+                  <option value="Kurang dari Rp500.000">Kurang dari Rp500.000</option>
+                  <option value="Rp500.000 - Rp999.999">Rp500.000 – Rp999.999</option>
+                  <option value="Rp1.000.000 - Rp1.999.999">Rp1.000.000 – Rp1.999.999</option>
+                  <option value="Rp2.000.000 - Rp4.999.999">Rp2.000.000 – Rp4.999.999</option>
+                  <option value="Rp5.000.000 ke atas">Rp5.000.000 ke atas</option>
+                  <option value="Tidak Berpenghasilan">Tidak Berpenghasilan</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bagian 4: Berkas Persyaratan -->
+        <section class="kartu">
+          <div class="kartu-judul">
+            <span class="nomor-bag">4</span>
+            <h2>Berkas Persyaratan</h2>
+            <span>Dibawa saat verifikasi di sekolah</span>
+          </div>
+          <div class="kartu-isi">
+            <p class="petunjuk" style="margin:0 0 11px;">Centang berkas yang sudah disiapkan untuk diserahkan ke panitia PPDB:</p>
+            <div class="daftar-berkas">
+              <label class="cek-item">
+                <input type="checkbox" name="berkas" value="Fotokopi Akta Kelahiran">
+                <span>Fotokopi Akta Kelahiran <small>1 lembar</small></span>
+              </label>
+              <label class="cek-item">
+                <input type="checkbox" name="berkas" value="Fotokopi Kartu Keluarga (KK)">
+                <span>Fotokopi Kartu Keluarga (KK) <small>1 lembar</small></span>
+              </label>
+              <label class="cek-item">
+                <input type="checkbox" name="berkas" value="Fotokopi Ijazah / SKL SD/MI">
+                <span>Fotokopi Ijazah / SKL SD/MI <small>1 lembar</small></span>
+              </label>
+              <label class="cek-item">
+                <input type="checkbox" name="berkas" value="Fotokopi KTP Orang Tua / Wali">
+                <span>Fotokopi KTP Orang Tua / Wali <small>1 lembar</small></span>
+              </label>
+              <label class="cek-item">
+                <input type="checkbox" name="berkas" value="Pas Foto 3x4 (2 lembar)">
+                <span>Pas Foto 3×4 <small>2 lembar latar merah/biru</small></span>
+              </label>
+              <label class="cek-item">
+                <input type="checkbox" name="berkas" value="KIP / PKH / KKS">
+                <span>KIP / PKH / KKS <small>Khusus jalur Afirmasi (jika ada)</small></span>
+              </label>
+              <label class="cek-item">
+                <input type="checkbox" name="berkas" value="Sertifikat / Piagam Prestasi">
+                <span>Sertifikat / Piagam Prestasi <small>Khusus jalur Prestasi (jika ada)</small></span>
+              </label>
+              <label class="cek-item">
+                <input type="checkbox" name="berkas" value="Surat Tugas / Pindah Orang Tua">
+                <span>Surat Tugas / Pindah Orang Tua <small>Khusus jalur Mutasi (jika ada)</small></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bagian 5: Pernyataan & Kirim -->
+        <section class="kartu">
+          <div class="kartu-isi">
+            <div class="bidang" data-field="setuju">
+              <label class="pernyataan">
+                <input type="checkbox" id="setuju" name="setuju" required>
+                <span>Saya menyatakan bahwa seluruh data yang diisikan pada formulir ini adalah benar dan sesuai dengan dokumen resmi yang dimiliki.</span>
+              </label>
+              <span class="galat-teks">Centang pernyataan ini sebelum menyimpan pendaftaran.</span>
+            </div>
+
+            <div class="aksi-form">
+              <button type="reset" class="tombol tombol-netral" id="btnReset">Bersihkan Form</button>
+              <button type="submit" class="tombol tombol-utama" id="btnSubmit">Simpan &amp; Buat Bukti Pendaftaran</button>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <div class="catatan-simpan" id="catatanSimpan">
+        <strong>Info penyimpanan:</strong> Data pendaftaran tersimpan di perangkat ini dan dapat langsung dikirim ke <strong>WhatsApp Panitia (0852-4201-2103)</strong> atau dicetak sebagai bukti pendaftaran. Sambungan Google Sheet belum diatur.
+      </div>
+    </main>
+
+    <!-- PANEL 2: BUKTI PENDAFTARAN -->
+    <section id="panelBukti" hidden>
+      <div class="kartu">
+        <div class="kartu-judul">
+          <span class="nomor-bag">✓</span>
+          <h2>Bukti Pendaftaran Berhasil Dibuat</h2>
+        </div>
+        <div class="kartu-isi">
+          <div class="bukti-kop">
+            <img src="logo.png" alt="Logo UPT SMP Negeri Satap 5 Rumbia">
+            <div>
+              <h2>BUKTI PENDAFTARAN PESERTA DIDIK BARU</h2>
+              <p><strong>UPT SMP Negeri Satap 5 Rumbia</strong> · Tahun Ajaran 2027/2028 · NPSN 40314628</p>
+              <p>Desa Bontomanai, Kec. Rumbia, Kab. Jeneponto, Sulawesi Selatan</p>
+            </div>
+          </div>
+
+          <div class="nomor-reg-kotak">
+            <div>
+              <small>Nomor Pendaftaran</small>
+              <strong id="buktiNomor">PPDB-2027-001</strong>
+            </div>
+            <div>
+              <small>Jalur Pendaftaran</small>
+              <strong id="buktiJalur" style="font-size:1.05rem;">Domisili</strong>
+            </div>
+            <div>
+              <small>Tanggal Daftar</small>
+              <span id="buktiWaktu" style="font-size:0.88rem;font-weight:700;">-</span>
+            </div>
+          </div>
+
+          <p class="status-simpan" id="buktiStatus"></p>
+
+          <table class="tabel-ringkas" id="buktiTabel"></table>
+
+          <div class="tanda-tangan">
+            <div>
+              <p>Orang Tua / Wali Calon Siswa,</p>
+              <div class="ruang"></div>
+              <span class="garis-ttd" id="ttdOrtu">( .................................... )</span>
+            </div>
+            <div>
+              <p>Rumbia, <span id="ttdTanggal">....................</span><br>Panitia PPDB,</p>
+              <div class="ruang" style="height:40px;"></div>
+              <span class="garis-ttd">( .................................... )</span>
+            </div>
+          </div>
+
+          <div class="aksi-form aksi-bukti" style="margin-top:18px;">
+            <button type="button" class="tombol tombol-netral" id="btnDaftarBaru">← Isi Pendaftaran Baru</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="tombol tombol-utama" id="btnCetak">Cetak / Simpan PDF</button>
+              <a class="tombol tombol-hijau" id="btnKirimWa" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp Panitia</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: LOGIN & REKAP PANITIA -->
+    <section id="panelRekap" hidden>
+      <!-- Kotak Login -->
+      <div class="kartu login-kotak" id="kartuLogin">
+        <div class="kartu-judul">
+          <span class="nomor-bag">🔒</span>
+          <h2>Masuk Panitia PPDB</h2>
+        </div>
+        <div class="kartu-isi">
+          <p class="petunjuk" style="margin-bottom:14px;">
+            Masuk untuk melihat, mencetak, dan mengunduh rekap calon pendaftar PPDB TA 2027/2028.
+          </p>
+          <form id="formLogin" novalidate>
+            <div class="kisi">
+              <div class="bidang penuh">
+                <label for="loginUser">Username Panitia <span class="wajib">*</span></label>
+                <input type="text" id="loginUser" name="loginUser" autocomplete="username" placeholder="Username panitia">
+              </div>
+              <div class="bidang penuh">
+                <label for="loginPass">Kata Sandi <span class="wajib">*</span></label>
+                <input type="password" id="loginPass" name="loginPass" autocomplete="current-password" placeholder="Kata sandi panitia">
+              </div>
+            </div>
+            <p class="galat-teks" id="galatLogin" style="margin:12px 0 0;"></p>
+            <div class="aksi-form">
+              <span class="petunjuk" id="infoModeLogin"></span>
+              <button type="submit" class="tombol tombol-utama" id="btnLogin">Masuk</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Isi Rekap (tampil setelah login) -->
+      <div id="kotakRekap" hidden>
+        <div class="kartu">
+          <div class="kartu-judul">
+            <span class="nomor-bag">≡</span>
+            <h2>Rekap Calon Pendaftar PPDB 2027/2028</h2>
+          </div>
+          <div class="kartu-isi">
+            <div class="rekap-atas">
+              <div class="petunjuk" id="sumberData">-</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="tombol tombol-netral tombol-kecil" id="btnMuatUlang">Muat Ulang</button>
+                <button type="button" class="tombol tombol-merah" id="btnKeluar">Keluar</button>
+              </div>
+            </div>
+
+            <div class="ringkasan-box" id="ringkasanBox"></div>
+
+            <div class="rekap-alat">
+              <input type="text" id="cariRekap" placeholder="Cari nama, NISN, atau asal sekolah...">
+              <select id="filterJalur" aria-label="Saring jalur pendaftaran">
+                <option value="">Semua Jalur</option>
+                <option value="Domisili">Domisili</option>
+                <option value="Afirmasi">Afirmasi</option>
+                <option value="Prestasi">Prestasi</option>
+                <option value="Mutasi">Mutasi</option>
+              </select>
+              <div class="rekap-tombol">
+                <button type="button" class="tombol tombol-utama tombol-kecil" id="btnCetakRekap">Cetak / Print Rekap</button>
+                <button type="button" class="tombol tombol-hijau tombol-kecil" id="btnEksporCsv">Unduh Rekap (CSV)</button>
+                <button type="button" class="tombol tombol-merah" id="btnKosongkan">Kosongkan Semua</button>
+              </div>
+            </div>
+
+            <div class="tabel-bungkus" id="wadahTabelRekap">
+              <table class="tabel-rekap">
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>No. Pendaftaran</th>
+                    <th>Nama Calon Siswa</th>
+                    <th>NISN</th>
+                    <th>Jalur</th>
+                    <th>Sekolah Asal</th>
+                    <th>No. HP/WA</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="isiRekap"></tbody>
+              </table>
+            </div>
+            <div class="kosong" id="rekapKosong" hidden>Belum ada data pendaftaran yang tersimpan.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="kaki">
+      UPT SMP Negeri Satap 5 Rumbia · Panitia PPDB TA 2027/2028 · Kontak WhatsApp: 0852-4201-2103
+    </footer>
+  </div>
+
+  <!-- AREA CETAK REKAP (tersembunyi di layar, tampil saat dicetak) -->
+  <div id="areaCetakRekap" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ============ KONFIGURASI ============
+      // Tempel URL Aplikasi Web (/exec) hasil deployment Kode.gs di sini:
+      const APPS_SCRIPT_URL = "";
+      // ======================================
+
+      const WA_PANITIA = "6285242012103";
+      const KUNCI_LOKAL = "ppdb2728_pendaftar";
+      const KUNCI_SESI = "ppdb2728_sesi";
+      const USER_LOKAL = "panitia";
+
+      const form = document.getElementById("formPPDB");
+      const panelForm = document.getElementById("panelForm");
+      const panelBukti = document.getElementById("panelBukti");
+      const panelRekap = document.getElementById("panelRekap");
+      const tabForm = document.getElementById("tabForm");
+      const tabRekap = document.getElementById("tabRekap");
+      const peringatanAtas = document.getElementById("peringatanAtas");
+      const jumlahRekap = document.getElementById("jumlahRekap");
+
+      const kartuLogin = document.getElementById("kartuLogin");
+      const kotakRekap = document.getElementById("kotakRekap");
+      const formLogin = document.getElementById("formLogin");
+      const galatLogin = document.getElementById("galatLogin");
+
+      const areaCetakRekap = document.getElementById("areaCetakRekap");
+      const kotakRekapGlobal = document.getElementById("kotakRekap");
+
+      let sesi = null;
+      let semuaRekap = [];
+      let gayaOrientasi = null;
+
+      // ---------- Penyimpanan lokal (saat belum tersambung Google Sheet) ----------
+      function ambilSemua() {
+        try {
+          const mentah = localStorage.getItem(KUNCI_LOKAL);
+          const hasil = mentah ? JSON.parse(mentah) : [];
+          return Array.isArray(hasil) ? hasil : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function simpanSemua(daftar) {
+        localStorage.setItem(KUNCI_LOKAL, JSON.stringify(daftar));
+        perbaruiLencana(daftar.length);
+      }
+
+      function perbaruiLencana(n) {
+        jumlahRekap.textContent = String(n);
+      }
+
+      // ---------- Utilitas ----------
+      function escHtml(teks) {
+        return String(teks == null ? "" : teks)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatTanggalIndo(isoTanggal) {
+        if (!isoTanggal) return "-";
+        const bagian = String(isoTanggal).split("-");
+        if (bagian.length !== 3) return isoTanggal;
+        const bulan = [
+          "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+          "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        ];
+        const b = parseInt(bagian[1], 10) - 1;
+        return parseInt(bagian[2], 10) + " " + (bulan[b] || bagian[1]) + " " + bagian[0];
+      }
+
+      function namaHariIni() {
+        const d = new Date();
+        return d.getDate() + " " + [
+          "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+          "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        ][d.getMonth()] + " " + d.getFullYear();
+      }
+
+      function formatWaktuDaftar(dateObj) {
+        const tgl = dateObj.getDate() + " " + [
+          "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+          "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        ][dateObj.getMonth()] + " " + dateObj.getFullYear();
+        const jam = String(dateObj.getHours()).padStart(2, "0") + ":" + String(dateObj.getMinutes()).padStart(2, "0");
+        return tgl + ", " + jam;
+      }
+
+      function buatNomorReg(daftar) {
+        let maks = 0;
+        daftar.forEach(function (d) {
+          const m = String(d.nomorReg || "").match(/PPDB-2027-(\d+)/);
+          if (m) {
+            const angka = parseInt(m[1], 10);
+            if (angka > maks) maks = angka;
+          }
+        });
+        return "PPDB-2027-" + String(maks + 1).padStart(3, "0");
+      }
+
+      // ---------- Komunikasi Google Apps Script ----------
+      async function kirimApi(aksi, data) {
+        const muatan = Object.assign({ action: aksi }, data || {});
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          body: JSON.stringify(muatan)
+        });
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+        const teks = await res.text();
+        try {
+          return JSON.parse(teks);
+        } catch (err) {
+          throw new Error("Jawaban server tidak valid.");
+        }
+      }
+
+      // ---------- Navigasi panel ----------
+      function tampilkanPanel(nama) {
+        panelForm.hidden = nama !== "form";
+        panelBukti.hidden = nama !== "bukti";
+        panelRekap.hidden = nama !== "rekap";
+
+        tabForm.classList.toggle("aktif", nama === "form" || nama === "bukti");
+        tabRekap.classList.toggle("aktif", nama === "rekap");
+        tabForm.setAttribute("aria-selected", String(nama === "form" || nama === "bukti"));
+        tabRekap.setAttribute("aria-selected", String(nama === "rekap"));
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      tabForm.addEventListener("click", function () {
+        tampilkanPanel("form");
+      });
+
+      tabRekap.addEventListener("click", function () {
+        tampilkanPanel("rekap");
+        bukaRekap();
+      });
+
+      // ---------- Validasi & digit counter ----------
+      function pasangAngkaDanHitung(inputId, labelId, target, wajib) {
+        const el = document.getElementById(inputId);
+        const lbl = document.getElementById(labelId);
+        function segarkan() {
+          el.value = el.value.replace(/\D/g, "").slice(0, target);
+          const pjg = el.value.length;
+          if (!wajib && pjg === 0) {
+            lbl.textContent = "opsional · " + target + " digit";
+            lbl.classList.remove("pas");
+          } else {
+            lbl.textContent = pjg + "/" + target + " digit";
+            lbl.classList.toggle("pas", pjg === target);
+          }
+        }
+        el.addEventListener("input", segarkan);
+      }
+
+      pasangAngkaDanHitung("nisn", "hitungNisn", 10, true);
+      pasangAngkaDanHitung("nik", "hitungNik", 16, true);
+      pasangAngkaDanHitung("npsnAsal", "hitungNpsn", 8, false);
+
+      function tandaiSalah(fieldName, kondisiSalah) {
+        const wadah = document.querySelector('[data-field="' + fieldName + '"]');
+        if (wadah) {
+          wadah.classList.toggle("salah", kondisiSalah);
+        }
+        return !kondisiSalah;
+      }
+
+      function ambilRadio(name) {
+        const checked = form.querySelector('input[name="' + name + '"]:checked');
+        return checked ? checked.value : "";
+      }
+
+      function validasiDanAmbil() {
+        const berkas = Array.from(form.querySelectorAll('input[name="berkas"]:checked'))
+          .map(function (el) { return el.value; });
+
+        const data = {
+          jalur: ambilRadio("jalur"),
+          nama: form.nama.value.trim(),
+          nisn: form.nisn.value.replace(/\D/g, ""),
+          nik: form.nik.value.replace(/\D/g, ""),
+          jk: ambilRadio("jk"),
+          agama: form.agama.value,
+          tempatLahir: form.tempatLahir.value.trim(),
+          tanggalLahir: form.tanggalLahir.value,
+          anakKe: form.anakKe.value.trim(),
+          jumlahSaudara: form.jumlahSaudara.value.trim(),
+          tinggalBersama: form.tinggalBersama.value,
+          noHp: form.noHp.value.trim(),
+          alamat: form.alamat.value.trim(),
+          asalSekolah: form.asalSekolah.value.trim(),
+          statusSekolah: form.statusSekolah.value,
+          npsnAsal: form.npsnAsal.value.replace(/\D/g, ""),
+          tahunLulus: form.tahunLulus.value,
+          noIjazah: form.noIjazah.value.trim(),
+          namaAyah: form.namaAyah.value.trim(),
+          pekerjaanAyah: form.pekerjaanAyah.value.trim(),
+          namaIbu: form.namaIbu.value.trim(),
+          pekerjaanIbu: form.pekerjaanIbu.value.trim(),
+          namaWali: form.namaWali.value.trim(),
+          penghasilan: form.penghasilan.value,
+          berkas: berkas
+        };
+
+        const hpDigit = data.noHp.replace(/\D/g, "");
+        const cek = [
+          tandaiSalah("jalur", !data.jalur),
+          tandaiSalah("nama", data.nama.length < 2),
+          tandaiSalah("nisn", data.nisn.length !== 10),
+          tandaiSalah("nik", data.nik.length !== 16),
+          tandaiSalah("jk", !data.jk),
+          tandaiSalah("agama", !data.agama),
+          tandaiSalah("tempatLahir", data.tempatLahir.length < 2),
+          tandaiSalah("tanggalLahir", !data.tanggalLahir),
+          tandaiSalah("noHp", hpDigit.length < 9),
+          tandaiSalah("alamat", data.alamat.length < 5),
+          tandaiSalah("asalSekolah", data.asalSekolah.length < 3),
+          tandaiSalah("npsnAsal", data.npsnAsal.length > 0 && data.npsnAsal.length !== 8),
+          tandaiSalah("namaAyah", data.namaAyah.length < 2),
+          tandaiSalah("namaIbu", data.namaIbu.length < 2),
+          tandaiSalah("setuju", !form.setuju.checked)
+        ];
+
+        const adaSalah = cek.includes(false);
+        if (adaSalah) {
+          peringatanAtas.textContent = "Masih ada kolom wajib yang belum lengkap atau belum sesuai. Silakan periksa bagian yang ditandai merah.";
+          peringatanAtas.classList.add("tampil");
+          const pertama = form.querySelector(".bidang.salah");
+          if (pertama) {
+            pertama.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return null;
+        }
+
+        peringatanAtas.classList.remove("tampil");
+        return data;
+      }
+
+      form.addEventListener("input", function (e) {
+        const wadah = e.target.closest(".bidang");
+        if (wadah && wadah.classList.contains("salah")) {
+          wadah.classList.remove("salah");
+        }
+      });
+
+      form.addEventListener("change", function (e) {
+        const wadah = e.target.closest(".bidang");
+        if (wadah && wadah.classList.contains("salah")) {
+          wadah.classList.remove("salah");
+        }
+      });
+
+      function buatPesanWa(d) {
+        const baris = [
+          "*PENDAFTARAN PPDB TA 2027/2028*",
+          "UPT SMP Negeri Satap 5 Rumbia",
+          "--------------------------------",
+          "No. Pendaftaran: " + d.nomorReg,
+          "Jalur: " + d.jalur,
+          "Nama: " + d.nama,
+          "NISN: " + d.nisn,
+          "NIK: " + d.nik,
+          "Jenis Kelamin: " + d.jk,
+          "TTL: " + d.tempatLahir + ", " + formatTanggalIndo(d.tanggalLahir),
+          "Agama: " + d.agama,
+          "Alamat: " + d.alamat,
+          "Sekolah Asal: " + d.asalSekolah + " (" + d.statusSekolah + ", Lulus " + d.tahunLulus + ")",
+          "Nama Ayah: " + d.namaAyah,
+          "Nama Ibu: " + d.namaIbu,
+          "No. HP/WA: " + d.noHp,
+          "Berkas siap: " + (d.berkas && d.berkas.length ? d.berkas.join(", ") : "Belum dicentang"),
+          "--------------------------------",
+          "Mohon konfirmasi verifikasi berkas. Terima kasih."
+        ];
+        return "https://wa.me/" + WA_PANITIA + "?text=" + encodeURIComponent(baris.join("\n"));
+      }
+
+      function tampilkanBukti(d) {
+        document.getElementById("buktiNomor").textContent = d.nomorReg;
+        document.getElementById("buktiJalur").textContent = d.jalur;
+        document.getElementById("buktiWaktu").textContent = d.waktuDaftar;
+
+        const status = document.getElementById("buktiStatus");
+        if (d.tersimpanOnline) {
+          status.textContent = "✓ Pendaftaran tersimpan di Google Sheet sekolah.";
+          status.className = "status-simpan";
+        } else {
+          status.textContent = "• Pendaftaran tersimpan di perangkat ini (mode lokal / belum tersambung Google Sheet).";
+          status.className = "status-simpan lokal";
+        }
+
+        const barisData = [
+          { pemisah: "A. Data Calon Peserta Didik" },
+          ["Nama Lengkap", d.nama],
+          ["NISN / NIK", d.nisn + " / " + d.nik],
+          ["Jenis Kelamin", d.jk],
+          ["Tempat, Tanggal Lahir", d.tempatLahir + ", " + formatTanggalIndo(d.tanggalLahir)],
+          ["Agama", d.agama],
+          ["Alamat Lengkap", d.alamat],
+          ["No. HP / WhatsApp", d.noHp],
+          ["Tinggal Bersama", d.tinggalBersama + (d.anakKe ? " · Anak ke-" + d.anakKe : "") + (d.jumlahSaudara !== "" && d.jumlahSaudara !== undefined ? " · " + d.jumlahSaudara + " saudara" : "")],
+          { pemisah: "B. Data Sekolah Asal" },
+          ["Asal Sekolah", d.asalSekolah + " (" + d.statusSekolah + ")" + (d.npsnAsal ? " · NPSN " + d.npsnAsal : "")],
+          ["Tahun Lulus", d.tahunLulus + (d.noIjazah ? " · No. Ijazah/SKL: " + d.noIjazah : "")],
+          { pemisah: "C. Data Orang Tua / Wali" },
+          ["Nama Ayah", d.namaAyah + (d.pekerjaanAyah ? " (" + d.pekerjaanAyah + ")" : "")],
+          ["Nama Ibu", d.namaIbu + (d.pekerjaanIbu ? " (" + d.pekerjaanIbu + ")" : "")],
+          ["Wali / Penghasilan", (d.namaWali || "-") + " / " + (d.penghasilan || "-")],
+          { pemisah: "D. Berkas Persyaratan yang Disediakan" },
+          ["Daftar Cek Berkas", (d.berkas && d.berkas.length) ? d.berkas.join("; ") : "Belum ada yang dicentang (silakan bawa dokumen asli & fotokopi saat verifikasi)"]
+        ];
+
+        const html = barisData.map(function (item) {
+          if (item.pemisah) {
+            return '<tr class="pemisah"><td colspan="2">' + escHtml(item.pemisah) + "</td></tr>";
+          }
+          return "<tr><th>" + escHtml(item[0]) + "</th><td>" + escHtml(item[1]) + "</td></tr>";
+        }).join("");
+
+        document.getElementById("buktiTabel").innerHTML = html;
+        document.getElementById("ttdOrtu").textContent = "( " + (d.namaWali || d.namaAyah || d.namaIbu || "....................................") + " )";
+        document.getElementById("ttdTanggal").textContent = String(d.waktuDaftar || "").split(",")[0];
+        document.getElementById("btnKirimWa").href = buatPesanWa(d);
+
+        tampilkanPanel("bukti");
+      }
+
+      // ---------- Simpan pendaftaran ----------
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const data = validasiDanAmbil();
+        if (!data) return;
+
+        const btn = document.getElementById("btnSubmit");
+        const teksAwal = btn.textContent;
+
+        if (APPS_SCRIPT_URL) {
+          btn.disabled = true;
+          btn.textContent = "Menyimpan ke Google Sheet...";
+          try {
+            const hasil = await kirimApi("daftar", { data: data });
+            if (!hasil.ok) {
+              peringatanAtas.textContent = hasil.pesan || "Gagal menyimpan pendaftaran ke Google Sheet.";
+              peringatanAtas.classList.add("tampil");
+              peringatanAtas.scrollIntoView({ behavior: "smooth", block: "center" });
+              return;
+            }
+            data.nomorReg = hasil.nomorReg;
+            data.waktuDaftar = hasil.waktuDaftar;
+            data.timestamp = hasil.timestamp;
+            data.tersimpanOnline = true;
+            tampilkanBukti(data);
+          } catch (err) {
+            peringatanAtas.textContent = "Tidak dapat terhubung ke Google Sheet. Periksa sambungan internet lalu tekan Simpan lagi. (" + err.message + ")";
+            peringatanAtas.classList.add("tampil");
+            peringatanAtas.scrollIntoView({ behavior: "smooth", block: "center" });
+          } finally {
+            btn.disabled = false;
+            btn.textContent = teksAwal;
+          }
+        } else {
+          const daftar = ambilSemua();
+          data.nomorReg = buatNomorReg(daftar);
+          data.waktuDaftar = formatWaktuDaftar(new Date());
+          data.timestamp = new Date().toISOString();
+          data.tersimpanOnline = false;
+          daftar.unshift(data);
+          simpanSemua(daftar);
+          tampilkanBukti(data);
+        }
+      });
+
+      form.addEventListener("reset", function () {
+        peringatanAtas.classList.remove("tampil");
+        form.querySelectorAll(".bidang.salah").forEach(function (el) {
+          el.classList.remove("salah");
+        });
+        setTimeout(function () {
+          document.getElementById("hitungNisn").textContent = "0/10 digit";
+          document.getElementById("hitungNisn").classList.remove("pas");
+          document.getElementById("hitungNik").textContent = "0/16 digit";
+          document.getElementById("hitungNik").classList.remove("pas");
+          document.getElementById("hitungNpsn").textContent = "opsional · 8 digit";
+          document.getElementById("hitungNpsn").classList.remove("pas");
+        }, 0);
+      });
+
+      document.getElementById("btnDaftarBaru").addEventListener("click", function () {
+        form.reset();
+        tampilkanPanel("form");
+      });
+
+      // ---------- Cetak Bukti ----------
+      function aturOrientasi(landscape) {
+        if (gayaOrientasi) {
+          gayaOrientasi.remove();
+          gayaOrientasi = null;
+        }
+        if (landscape) {
+          gayaOrientasi = document.createElement("style");
+          gayaOrientasi.textContent = "@page { size: A4 landscape; margin: 10mm; }";
+          document.head.appendChild(gayaOrientasi);
+        }
+      }
+
+      document.getElementById("btnCetak").addEventListener("click", function () {
+        document.body.classList.remove("cetak-rekap");
+        document.body.classList.add("cetak-bukti");
+        aturOrientasi(false);
+        window.print();
+      });
+
+      // ---------- Login Panitia ----------
+      function bacaSesi() {
+        try {
+          return JSON.parse(sessionStorage.getItem(KUNCI_SESI) || "null");
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function tulisSesi(obj) {
+        if (obj) {
+          sessionStorage.setItem(KUNCI_SESI, JSON.stringify(obj));
+        } else {
+          sessionStorage.removeItem(KUNCI_SESI);
+        }
+        sesi = obj;
+      }
+
+      function tampilkanLogin(pesanGalat) {
+        kartuLogin.hidden = false;
+        kotakRekap.hidden = true;
+        galatLogin.textContent = pesanGalat || "";
+        galatLogin.style.display = pesanGalat ? "block" : "none";
+        document.getElementById("infoModeLogin").textContent = APPS_SCRIPT_URL
+          ? "Login diverifikasi oleh server Google Sheet."
+          : "Mode uji lokal: belum tersambung ke Google Sheet.";
+        document.getElementById("loginPass").value = "";
+      }
+
+      function bukaRekap() {
+        sesi = bacaSesi();
+        if (sesi && sesi.token) {
+          kartuLogin.hidden = true;
+          kotakRekap.hidden = false;
+          muatRekap();
+        } else {
+          tampilkanLogin("");
+        }
+      }
+
+      formLogin.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const u = document.getElementById("loginUser").value.trim();
+        const p = document.getElementById("loginPass").value;
+        galatLogin.style.display = "none";
+        galatLogin.textContent = "";
+
+        if (!u || !p) {
+          galatLogin.textContent = "Username dan kata sandi wajib diisi.";
+          galatLogin.style.display = "block";
+          return;
+        }
+
+        const btn = document.getElementById("btnLogin");
+        const teksAwal = btn.textContent;
+
+        if (APPS_SCRIPT_URL) {
+          btn.disabled = true;
+          btn.textContent = "Memeriksa...";
+          try {
+            const hasil = await kirimApi("login", { username: u, password: p });
+            if (!hasil.ok) {
+              galatLogin.textContent = hasil.pesan || "Username atau kata sandi salah.";
+              galatLogin.style.display = "block";
+              return;
+            }
+            tulisSesi({ token: hasil.token, user: hasil.user || u });
+            bukaRekap();
+          } catch (err) {
+            galatLogin.textContent = "Tidak dapat terhubung ke server Google Sheet. (" + err.message + ")";
+            galatLogin.style.display = "block";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = teksAwal;
+          }
+        } else {
+          if (u.toLowerCase() !== USER_LOKAL) {
+            galatLogin.textContent = "Mode lokal: gunakan username \"" + USER_LOKAL + "\" dengan kata sandi apa saja.";
+            galatLogin.style.display = "block";
+            return;
+          }
+          tulisSesi({ token: "lokal", user: u });
+          bukaRekap();
+        }
+      });
+
+      async function keluarPanitia() {
+        if (sesi && sesi.token && sesi.token !== "lokal" && APPS_SCRIPT_URL) {
+          try {
+            await kirimApi("logout", { token: sesi.token });
+          } catch (err) {
+            // abaikan kegagalan jaringan saat keluar
+          }
+        }
+        tulisSesi(null);
+        semuaRekap = [];
+        tampilkanLogin("");
+      }
+
+      document.getElementById("btnKeluar").addEventListener("click", keluarPanitia);
+
+      // ---------- Muat & tampil rekap ----------
+      async function muatRekap() {
+        const sumber = document.getElementById("sumberData");
+        const btnMuat = document.getElementById("btnMuatUlang");
+        const btnKosongkan = document.getElementById("btnKosongkan");
+        btnKosongkan.hidden = Boolean(APPS_SCRIPT_URL);
+
+        if (APPS_SCRIPT_URL) {
+          btnMuat.disabled = true;
+          btnMuat.textContent = "Memuat...";
+          try {
+            const hasil = await kirimApi("rekap", { token: sesi.token });
+            if (!hasil.ok) {
+              if (hasil.authError) {
+                tulisSesi(null);
+                tampilkanLogin(hasil.pesan || "Sesi login habis. Silakan login kembali.");
+                return;
+              }
+              alert(hasil.pesan || "Gagal memuat data rekap.");
+              return;
+            }
+            semuaRekap = Array.isArray(hasil.data) ? hasil.data : [];
+            sumber.innerHTML = '<span class="pil-sumber online">Google Sheet</span> · ' + escHtml(sesi.user);
+          } catch (err) {
+            sumber.innerHTML = '<span class="pil-sumber galat">Gagal terhubung ke Google Sheet</span>';
+            alert("Gagal mengambil data rekap: " + err.message);
+            return;
+          } finally {
+            btnMuat.disabled = false;
+            btnMuat.textContent = "Muat Ulang";
+          }
+        } else {
+          semuaRekap = ambilSemua();
+          sumber.innerHTML = '<span class="pil-sumber lokal">Mode lokal (belum tersambung Google Sheet)</span> · ' + escHtml(sesi.user);
+        }
+
+        renderRekap();
+      }
+
+      document.getElementById("btnMuatUlang").addEventListener("click", muatRekap);
+
+      const cariRekap = document.getElementById("cariRekap");
+      const filterJalur = document.getElementById("filterJalur");
+      const isiRekap = document.getElementById("isiRekap");
+      const rekapKosong = document.getElementById("rekapKosong");
+      const wadahTabelRekap = document.getElementById("wadahTabelRekap");
+
+      function daftarTelFilter() {
+        const kata = cariRekap.value.trim().toLowerCase();
+        const jalur = filterJalur.value;
+        return semuaRekap.filter(function (d) {
+          if (jalur && d.jalur !== jalur) return false;
+          if (!kata) return true;
+          return (
+            (d.nama || "").toLowerCase().includes(kata) ||
+            (d.nisn || "").toLowerCase().includes(kata) ||
+            (d.asalSekolah || "").toLowerCase().includes(kata) ||
+            (d.nomorReg || "").toLowerCase().includes(kata)
+          );
+        });
+      }
+
+      function renderRingkasan() {
+        const hitung = { total: semuaRekap.length, Domisili: 0, Afirmasi: 0, Prestasi: 0, Mutasi: 0 };
+        semuaRekap.forEach(function (d) {
+          if (hitung[d.jalur] !== undefined) hitung[d.jalur]++;
+        });
+        document.getElementById("ringkasanBox").innerHTML =
+          '<div class="stat total"><small>Total Pendaftar</small><strong>' + hitung.total + "</strong></div>" +
+          ['Domisili', 'Afirmasi', 'Prestasi', 'Mutasi'].map(function (j) {
+            return '<div class="stat"><small>Jalur ' + j + "</small><strong>" + hitung[j] + "</strong></div>";
+          }).join("");
+      }
+
+      function renderRekap() {
+        const saring = daftarTelFilter();
+        perbaruiLencana(semuaRekap.length);
+        renderRingkasan();
+
+        if (saring.length === 0) {
+          wadahTabelRekap.hidden = true;
+          rekapKosong.hidden = false;
+          rekapKosong.textContent = semuaRekap.length === 0
+            ? "Belum ada data pendaftaran yang tersimpan."
+            : "Tidak ada data yang cocok dengan pencarian/saringan.";
+          return;
+        }
+
+        wadahTabelRekap.hidden = false;
+        rekapKosong.hidden = true;
+
+        isiRekap.innerHTML = saring.map(function (d, idx) {
+          return (
+            "<tr>" +
+            "<td>" + (idx + 1) + "</td>" +
+            "<td><strong>" + escHtml(d.nomorReg) + "</strong><br><small style=\"color:#4b5d7a\">" + escHtml(String(d.waktuDaftar || "").split(",")[0]) + "</small></td>" +
+            "<td><strong>" + escHtml(d.nama) + "</strong><br><small style=\"color:#4b5d7a\">" + escHtml(d.jk) + "</small></td>" +
+            "<td>" + escHtml(d.nisn) + "</td>" +
+            "<td><span class=\"pil-jalur\">" + escHtml(d.jalur) + "</span></td>" +
+            "<td>" + escHtml(d.asalSekolah) + "</td>" +
+            "<td>" + escHtml(d.noHp) + "</td>" +
+            "<td style=\"white-space:nowrap;\">" +
+            "<button type=\"button\" class=\"tombol tombol-netral tombol-kecil\" data-lihat=\"" + escHtml(d.nomorReg) + "\">Lihat</button> " +
+            "<button type=\"button\" class=\"tombol tombol-merah\" data-hapus=\"" + escHtml(d.nomorReg) + "\">Hapus</button>" +
+            "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      cariRekap.addEventListener("input", renderRekap);
+      filterJalur.addEventListener("change", renderRekap);
+
+      async function hapusItem(nomorReg) {
+        if (!confirm("Hapus data pendaftaran " + nomorReg + "?")) return;
+
+        if (APPS_SCRIPT_URL) {
+          try {
+            const hasil = await kirimApi("hapus", { token: sesi.token, nomorReg: nomorReg });
+            if (!hasil.ok) {
+              if (hasil.authError) {
+                tulisSesi(null);
+                tampilkanLogin(hasil.pesan || "Sesi login habis. Silakan login kembali.");
+                return;
+              }
+              alert(hasil.pesan || "Gagal menghapus data.");
+              return;
+            }
+            await muatRekap();
+          } catch (err) {
+            alert("Gagal menghapus data: " + err.message);
+          }
+        } else {
+          simpanSemua(ambilSemua().filter(function (d) { return d.nomorReg !== nomorReg; }));
+          semuaRekap = ambilSemua();
+          renderRekap();
+        }
+      }
+
+      isiRekap.addEventListener("click", function (e) {
+        const lihatId = e.target.getAttribute("data-lihat");
+        const hapusId = e.target.getAttribute("data-hapus");
+
+        if (lihatId) {
+          const item = semuaRekap.find(function (d) { return d.nomorReg === lihatId; });
+          if (item) {
+            item.tersimpanOnline = Boolean(APPS_SCRIPT_URL);
+            tampilkanBukti(item);
+          }
+        } else if (hapusId) {
+          hapusItem(hapusId);
+        }
+      });
+
+      document.getElementById("btnKosongkan").addEventListener("click", function () {
+        const daftar = ambilSemua();
+        if (daftar.length === 0) return;
+        if (confirm("Hapus seluruh " + daftar.length + " data pendaftaran dari perangkat ini? Pastikan sudah diunduh CSV jika diperlukan.")) {
+          simpanSemua([]);
+          semuaRekap = [];
+          renderRekap();
+        }
+      });
+
+      // ---------- Unduh CSV ----------
+      function csvSel(val) {
+        const teks = String(val == null ? "" : val).replace(/"/g, '""');
+        return '"' + teks + '"';
+      }
+
+      document.getElementById("btnEksporCsv").addEventListener("click", function () {
+        const daftar = daftarTelFilter();
+        if (daftar.length === 0) {
+          alert("Tidak ada data untuk diunduh.");
+          return;
+        }
+        const kepala = [
+          "No. Pendaftaran", "Waktu Daftar", "Jalur", "Nama Lengkap", "NISN", "NIK",
+          "Jenis Kelamin", "Tempat Lahir", "Tanggal Lahir", "Agama", "Anak ke",
+          "Jumlah Saudara", "Tinggal Bersama", "No. HP/WA", "Alamat",
+          "Sekolah Asal", "Status Sekolah", "NPSN Asal", "Tahun Lulus", "No. Ijazah/SKL",
+          "Nama Ayah", "Pekerjaan Ayah", "Nama Ibu", "Pekerjaan Ibu",
+          "Nama Wali", "Penghasilan", "Berkas Siap"
+        ];
+        const baris = [kepala.map(csvSel).join(",")];
+        daftar.forEach(function (d) {
+          baris.push([
+            d.nomorReg, d.waktuDaftar, d.jalur, d.nama, "'" + d.nisn, "'" + d.nik,
+            d.jk, d.tempatLahir, d.tanggalLahir, d.agama, d.anakKe || "",
+            d.jumlahSaudara || "", d.tinggalBersama || "", "'" + d.noHp, d.alamat,
+            d.asalSekolah, d.statusSekolah, d.npsnAsal ? "'" + d.npsnAsal : "", d.tahunLulus, d.noIjazah || "",
+            d.namaAyah, d.pekerjaanAyah || "", d.namaIbu, d.pekerjaanIbu || "",
+            d.namaWali || "", d.penghasilan || "", (d.berkas || []).join("; ")
+          ].map(csvSel).join(","));
+        });
+
+        const blob = new Blob(["\uFEFF" + baris.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rekap-ppdb-2027-2028.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      // ---------- Cetak Rekap Langsung dari Aplikasi ----------
+      function isiAreaCetakRekap() {
+        const daftar = daftarTelFilter();
+        const jalur = filterJalur.value || "Semua";
+        const kata = cariRekap.value.trim() || "-";
+
+        const hitung = {};
+        daftar.forEach(function (d) {
+          const k = d.jalur || "Lainnya";
+          hitung[k] = (hitung[k] || 0) + 1;
+        });
+        const urlRingkas = Object.keys(hitung).map(function (k) {
+          return k + ": " + hitung[k];
+        }).join(" · ") || "-";
+
+        const headers = [
+          "No", "No. Pendaftaran", "Nama Lengkap", "L/P", "NISN", "NIK",
+          "Jalur", "Sekolah Asal", "No. HP/WA", "Waktu Daftar"
+        ];
+
+        const barisHtml = daftar.map(function (d, i) {
+          return (
+            "<tr>" +
+            "<td style=\"text-align:center\">" + (i + 1) + "</td>" +
+            "<td>" + escHtml(d.nomorReg) + "</td>" +
+            "<td>" + escHtml(d.nama) + "</td>" +
+            "<td style=\"text-align:center\">" + (d.jk === "Laki-laki" ? "L" : (d.jk === "Perempuan" ? "P" : escHtml(d.jk || ""))) + "</td>" +
+            "<td>" + escHtml(d.nisn) + "</td>" +
+            "<td>" + escHtml(d.nik) + "</td>" +
+            "<td>" + escHtml(d.jalur) + "</td>" +
+            "<td>" + escHtml(d.asalSekolah) + "</td>" +
+            "<td>" + escHtml(d.noHp) + "</td>" +
+            "<td>" + escHtml(d.waktuDaftar) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        const tabelKosong = '<tr><td colspan="' + headers.length + '" style="text-align:center;padding:14px;">Tidak ada data untuk dicetak.</td></tr>';
+        const logoPath = "logo.png";
+
+        areaCetakRekap.innerHTML =
+          '<div class="cetak-kop">' +
+            '<img src="' + logoPath + '" alt="Logo">' +
+            "<div>" +
+              "<strong>UPT SMP NEGERI SATAP 5 RUMBIA</strong>" +
+              "<span>NPSN 40314628 · Desa Bontomanai, Kecamatan Rumbia, Kabupaten Jeneponto, Sulawesi Selatan</span>" +
+            "</div>" +
+          "</div>" +
+          '<h2 class="cetak-judul">REKAPITULASI CALON PESERTA DIDIK BARU<br>TAHUN AJARAN 2027/2028</h2>' +
+          '<div class="cetak-meta">' +
+            "<div>Dicetak: " + escHtml(namaHariIni()) + "</div>" +
+            "<div>Jumlah tercetak: <strong>" + daftar.length + "</strong> calon pendaftar</div>" +
+            "<div>Saringan: Jalur " + escHtml(jalur) + (kata !== "-" ? " · Pencarian: " + escHtml(kata) : "") + "</div>" +
+          "</div>" +
+          '<table class="tabel-cetak">' +
+            "<thead><tr>" + headers.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead>" +
+            "<tbody>" + (barisHtml || tabelKosong) + "</tbody>" +
+          "</table>" +
+          '<div class="ringkas-cetak"><strong>Jumlah per jalur:</strong> ' + escHtml(urlRingkas) + "</div>" +
+          '<div class="ttd-cetak">' +
+            "<div>Mengetahui,<br>Kepala UPT SMP Negeri Satap 5 Rumbia<br><div class=\"ruang2\"></div><strong>SUDIRMAN P, S.Pd.I., M.Pd.</strong></div>" +
+            "<div>Rumbia, " + escHtml(namaHariIni()) + "<br>Panitia PPDB TA 2027/2028<br><div class=\"ruang2\"></div><strong>Panitia PPDB</strong></div>" +
+          "</div>";
+      }
+
+      document.getElementById("btnCetakRekap").addEventListener("click", function () {
+        isiAreaCetakRekap();
+        document.body.classList.remove("cetak-bukti");
+        document.body.classList.add("cetak-rekap");
+        aturOrientasi(true);
+        window.print();
+      });
+
+      window.addEventListener("afterprint", function () {
+        document.body.classList.remove("cetak-rekap");
+        document.body.classList.remove("cetak-bukti");
+        aturOrientasi(false);
+      });
+
+      // Ctrl+P manual: sesuaikan isi cetak dengan panel yang sedang tampil
+      window.addEventListener("beforeprint", function () {
+        if (document.body.classList.contains("cetak-rekap") || document.body.classList.contains("cetak-bukti")) return;
+        if (!panelRekap.hidden && !kotakRekapGlobal.hidden) {
+          isiAreaCetakRekap();
+          document.body.classList.add("cetak-rekap");
+          aturOrientasi(true);
+        } else if (!panelBukti.hidden) {
+          document.body.classList.add("cetak-bukti");
+          aturOrientasi(false);
+        }
+      });
+
+      // ---------- Inisialisasi ----------
+      if (APPS_SCRIPT_URL) {
+        document.getElementById("catatanSimpan").innerHTML =
+          "<strong>Info penyimpanan:</strong> Data pendaftaran langsung tersimpan ke Google Sheet sekolah. Bukti pendaftaran dapat dicetak atau dikirim ke WhatsApp Panitia (0852-4201-2103).";
+      }
+      perbaruiLencana(ambilSemua().length);
+    })();
+  </script>
+</body>
+</html>
